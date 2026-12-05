@@ -24,6 +24,7 @@ Every uploaded video is added to videos.json automatically, so you only fill in 
 import csv
 import html
 import json
+import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -95,6 +96,15 @@ def duration(seconds: str) -> str:
     return f"{s // 60}:{s % 60:02d}"
 
 
+# The gold subtitle line is shown in capitals, which would turn "pH" into "PH".
+# Terms whose case carries meaning are exempted from the capitals.
+KEEP_CASE = re.compile(r"\bpH\b")
+
+
+def keep_case(escaped: str) -> str:
+    return KEEP_CASE.sub(lambda m: f'<span class="keep-case">{m.group(0)}</span>', escaped)
+
+
 def card(row: dict, info: dict) -> str:
     index = row["episode"]
     e = html.escape
@@ -111,7 +121,7 @@ def card(row: dict, info: dict) -> str:
 
     extra = ""
     if subtitle:
-        extra += f'\n        <p class="video-subtitle">{e(subtitle)}</p>'
+        extra += f'\n        <p class="video-subtitle">{keep_case(e(subtitle))}</p>'
     if desc:
         extra += f'\n        <p class="video-desc">{e(desc)}</p>'
     if paragraphs or points or audience:
@@ -238,6 +248,7 @@ PAGE = """<!doctype html>
                  color: var(--text-muted); margin-bottom: 0.6rem; font-variant-numeric: tabular-nums; }}
   .video-title {{ font-size: 1.15rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }}
   .video-subtitle {{ margin-top: 0.3rem; font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }}
+  .keep-case {{ text-transform: none; }}
   .video-desc {{ margin-top: 0.6rem; font-size: 0.85rem; line-height: 1.6; color: var(--text-mid); font-weight: 300; }}
   .video-more {{ margin-top: 0.9rem; border-top: 1px solid var(--border); padding-top: 0.75rem; font-size: 0.8rem; line-height: 1.55; color: var(--text-mid); font-weight: 300; }}
   .video-more summary {{ cursor: pointer; font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); list-style: none; }}
