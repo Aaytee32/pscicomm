@@ -159,11 +159,7 @@
     "description": "Normal blood carries about 20 bicarbonate ions for every molecule of dissolved CO₂. That ratio is what holds pH near 7.4 — and every acid–base disorder in Guyton's clinical pages changes one side of it. Three disorders in three and a half minutes, sorted by which side moves first. Every pH on screen is computed from the ions actually drawn, one dot to 0.2 mmol/L. Metabolic alkalosis isn't on these pages, so it isn't in the film.",
     "credits": [
       "Source: Guyton & Hall Textbook of Medical Physiology, 14th ed. (Elsevier), \"Clinical Causes of Acid–Base Disorders\".",
-      "Voice: Kokoro TTS, voice af_heart - synthetic narration.",
       "Drums: \"MuldjordKit\" by Lars Muldjord (CC BY 4.0).",
-      "Samples (CC0): VS Chamber Orchestra: Community Edition and Versilian Community Sample Library (Versilian Studios); FreePats.",
-      "Type: Montserrat (SIL Open Font License 1.1).",
-      "Every figure drawn in code; schematic, not to scale. One dot = 0.2 mmol/L, and each pH on screen is computed from the dots alive at that instant.",
       "Educational content only, not medical advice."
     ]
   }
