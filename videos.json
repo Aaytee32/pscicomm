@@ -155,10 +155,10 @@
   },
   "one_ratio_flat_bio": {
     "title": "One Ratio",
-    "subtitle": "The 20 : 1 that holds blood at pH 7.4",
-    "description": "Normal blood carries about 20 bicarbonate ions for every molecule of dissolved CO₂. That ratio is what holds pH near 7.4 — and every acid–base disorder in Guyton's clinical pages changes one side of it. Three disorders in three and a half minutes, sorted by which side moves first. Every pH on screen is computed from the ions actually drawn, one dot to 0.2 mmol/L. Metabolic alkalosis isn't on these pages, so it isn't in the film.",
+    "subtitle": "Where 20 : 1 actually comes from",
+    "description": "Blood holds about 20 bicarbonate ions for every molecule of dissolved CO₂, and that ratio is what keeps pH near 7.4. But why 20? Because the pK of the bicarbonate buffer is 6.1, blood sits 1.3 units above it, and log 20 is 1.3 — the ratio is what buys those units. From there, three acid–base disorders from Guyton's clinical pages, each one moving a single term of the same equation. Every pH on screen is computed from the ions actually drawn, one dot to 0.2 mmol/L.",
     "credits": [
-      "Source: Guyton & Hall Textbook of Medical Physiology, 14th ed. (Elsevier), \"Clinical Causes of Acid–Base Disorders\".",
+      "Source: Guyton & Hall Textbook of Medical Physiology, 14th ed. (Elsevier), Unit V, Ch. 31 \"Acid–Base Regulation\": the bicarbonate buffer and the Henderson–Hasselbalch equation (pp. 406–407), and the clinical causes of acid–base disorders. Paraphrased. Metabolic alkalosis and the phosphate buffer are on these pages and are deliberately not in the film.",
       "Drums: \"MuldjordKit\" by Lars Muldjord (CC BY 4.0).",
       "Educational content only, not medical advice."
     ]
