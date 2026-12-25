@@ -1,9 +1,11 @@
 .env
 .venv/
 __pycache__/
-films/
+/films/
 *.mp4
 *.mov
 *.m4v
 *.webm
 *.env
+# the front page's own videos are part of the site
+!site/assets/*.mp4

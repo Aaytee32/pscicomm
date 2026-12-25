@@ -1,258 +1,194 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PSciComm | Science explainers by Deoyin & Company</title>
-<meta name="description" content="Short visual explainers that make medicine, pharmacy and the life sciences clear, from the cell to the bedside.">
+<title>PSciComm Studio: science films with every claim traced</title>
+<meta name="description" content="PSciComm Studio turns a paper or a brief into science films, posters and plain-language summaries. Every claim is traced to its source and every stage is approved by a person.">
+<meta property="og:title" content="PSciComm Studio"><meta property="og:description" content="Science films with every claim traced to its source."><meta property="og:image" content="https://pscicomm.deoyin.com/assets/hero.jpg"><meta property="og:url" content="https://pscicomm.deoyin.com/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://pscicomm.deoyin.com/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="PSciComm | Science explainers by Deoyin & Company">
-<meta property="og:description" content="Short visual explainers that make medicine, pharmacy and the life sciences clear, from the cell to the bedside.">
-<meta property="og:url" content="https://pscicomm.deoyin.com/">
-<meta property="og:image" content="https://res.cloudinary.com/dlfs6onbf/video/upload/so_10p,w_720/v1796571633/one_ratio_flat_bio.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="preconnect" href="https://res.cloudinary.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Urbanist:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#090c10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 34 34%27%3E%3Crect width=%2734%27 height=%2734%27 fill=%27white%27/%3E%3Cpath d=%27M5 4v25h25%27 fill=%27none%27 stroke=%27%2310131a%27 stroke-width=%272.6%27/%3E%3Cpath d=%27M8 25.5C16 25.5 14.5 9 29 9%27 fill=%27none%27 stroke=%27%23c1121f%27 stroke-width=%273.2%27 stroke-linecap=%27round%27/%3E%3Ccircle cx=%2716.2%27 cy=%2717.4%27 r=%273%27 fill=%27%230b4f8a%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@600;700;800&family=Inter:wght@400..700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --bg: #090c10; --bg2: #0e1218; --bg3: #141920; --border: rgba(255,255,255,0.07);
-    --gold: #c9a84c; --gold-glow: rgba(201,168,76,0.08);
-    --text: #e8eaf0; --text-muted: #6b7280; --text-mid: #9ca3af;
-    --mono: 'Space Mono', monospace; --display: 'Urbanist', system-ui, sans-serif;
-    color-scheme: dark;
-  }
-  @media (prefers-color-scheme: light) {
-    :root {
-      --bg: #f7f5f0; --bg2: #ffffff; --bg3: #f0ede4; --border: rgba(9,12,16,0.09);
-      --gold: #a8842f; --gold-glow: rgba(168,132,47,0.08);
-      --text: #14171c; --text-muted: #8b8578; --text-mid: #52504a;
-      color-scheme: light;
-    }
-  }
-  body { background: var(--bg); color: var(--text); font-family: var(--display); min-height: 100vh; }
-  body::before {
-    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-    background-image: linear-gradient(var(--gold-glow) 1px, transparent 1px), linear-gradient(90deg, var(--gold-glow) 1px, transparent 1px);
-    background-size: 48px 48px;
-  }
-  .wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 2rem; }
-  nav { border-bottom: 1px solid var(--border); padding: 1.1rem 0; }
-  nav .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-  .logo, .nav-link { font-family: var(--mono); text-transform: uppercase; text-decoration: none; }
-  .logo { font-size: 13px; letter-spacing: 0.12em; color: var(--gold); }
-  .nav-link { font-size: 11px; letter-spacing: 0.08em; color: var(--text-muted); }
-  .nav-link:hover { color: var(--gold); }
-  header { padding: 4.5rem 0 3rem; }
-  .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase;
-              margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; }
-  .eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--gold); }
-  h1 { font-size: clamp(2.6rem, 7vw, 4.2rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; margin-bottom: 1.25rem; }
-  .sub { font-size: 1.05rem; color: var(--text-mid); max-width: 560px; line-height: 1.75; font-weight: 300; }
-  .label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-muted);
-            margin-bottom: 1.5rem; display: flex; align-items: center; gap: 12px; }
-  .label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-  /* Uniform grid: equal columns, and cards in a row stretch to the same height. */
-  .videos { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); padding-bottom: 5rem; }
-  .video-card { display: flex; flex-direction: column; background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
-  .video-frame { position: relative; overflow: hidden; background: #000; aspect-ratio: var(--ar, 9 / 16); }
-  .video-frame::before { content: ''; position: absolute; inset: -24px; background: var(--poster) center / cover no-repeat;
-                         filter: blur(22px) brightness(0.45); }
-  .video-frame video { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; background: transparent; }
-  @media (min-width: 640px) { .video-frame { aspect-ratio: 1 / 1; } }  /* same square frame for every video on desktop */
-  .video-body { flex: 1; padding: 1.1rem 1.25rem 1.35rem; }
-  .video-meta { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em;
-                 color: var(--text-muted); margin-bottom: 0.6rem; font-variant-numeric: tabular-nums; }
-  .video-title { font-size: 1.15rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
-  .video-subtitle { margin-top: 0.3rem; font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
-  .keep-case { text-transform: none; }
-  .video-desc { margin-top: 0.6rem; font-size: 0.85rem; line-height: 1.6; color: var(--text-mid); font-weight: 300; }
-  .video-more { margin-top: 0.9rem; border-top: 1px solid var(--border); padding-top: 0.75rem; font-size: 0.8rem; line-height: 1.55; color: var(--text-mid); font-weight: 300; }
-  .video-more summary { cursor: pointer; font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); list-style: none; }
-  .video-more summary::-webkit-details-marker { display: none; }
-  .video-more summary::before { content: '+ '; color: var(--gold); }
-  .video-more[open] summary::before { content: '\2212  '; }
-  .video-more summary:hover { color: var(--gold); }
-  .video-more ul { margin: 0.6rem 0 0 1rem; display: grid; gap: 0.35rem; }
-  .video-para { margin-top: 0.6rem; }
-  .video-audience { margin-top: 0.6rem; font-style: italic; }
-  .video-credits { margin-top: 0.9rem; font-size: 0.7rem; line-height: 1.5; color: var(--text-muted); display: grid; gap: 0.25rem; }
-  .empty { color: var(--text-muted); }
-  footer { border-top: 1px solid var(--border); padding: 1.5rem 0; font-family: var(--mono); font-size: 10px;
-            letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
-  footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-  footer a { color: inherit; text-decoration: none; }
-  footer a:hover { color: var(--gold); }
-  @media (max-width: 600px) { .wrap { padding: 0 1.25rem; } header { padding: 3rem 0 2rem; } }
+:root{color-scheme:dark;--bg:#090c10;--surface:#0e1218;--surface-2:#141920;--line:#1d232c;--ink:#e8eaf0;--muted:#a3aab6;--gold:#c9a84c;--gold-ink:#090c10;--pad:max(4vw,18px);--wide:1360px}
+*{box-sizing:border-box;min-width:0} html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,.brand,.tile b,.stages b{font-family:Urbanist,system-ui,sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.08;margin:0;text-wrap:balance} p,figure{margin:0} [hidden]{display:none!important}
+a{color:var(--gold)} button{font:inherit;color:inherit} :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.skip{position:absolute;left:-999px} .skip:focus{left:12px;top:12px;z-index:9;background:var(--surface);padding:8px 14px;border-radius:10px}
+.wrap{max-width:calc(var(--wide) + 2*var(--pad));margin:0 auto;padding:0 var(--pad)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 24px;border-radius:99px;border:1px solid transparent;background:var(--gold);color:var(--gold-ink);font-weight:600;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s} .btn:hover{background:#d6b75c} .btn svg{width:12px;height:12px}
+.btn.line{background:rgb(9 12 16/.45);border-color:rgb(232 234 240/.28);color:var(--ink)} .btn.line:hover{border-color:var(--gold)} .btn.small{min-height:40px;padding:6px 18px;font-size:.95rem}
+/* hero: the DNA film, moved right so the words sit on dark water. Never mirror it: DNA turns right-handed. */
+.hero{position:relative;min-height:min(100svh,980px);display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.hero video{position:absolute;z-index:-2;top:0;right:-25%;width:105%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--bg) 20%,rgb(9 12 16/.8) 36%,rgb(9 12 16/.12) 58%,transparent),linear-gradient(0deg,var(--bg),transparent 26%),linear-gradient(180deg,rgb(9 12 16/.6),transparent 18%)}
+.bar{display:flex;align-items:center;gap:28px;width:100%;padding-top:20px;padding-bottom:20px} .brand{display:flex;align-items:center;gap:11px;font-size:1.2rem;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap} .brand svg{width:36px;height:36px;padding:6px;border-radius:10px;background:#14171c;box-shadow:inset 0 0 0 1px rgb(255 255 255/.1)}
+.bar nav{display:flex;gap:26px} .bar nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.98rem} .bar nav a:hover{color:var(--gold)}
+.hello{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;padding-top:24px;padding-bottom:clamp(56px,10vh,110px)}
+h1{font-size:clamp(2.7rem,5.5vw,5.4rem);letter-spacing:-.04em;line-height:.98} h1 span{display:block}
+.lede{max-width:33em;margin:26px 0 32px;font-size:1.16rem;color:#c9ced8} .acts{display:flex;gap:12px;flex-wrap:wrap}
+section.s{padding-top:clamp(56px,8vw,112px)} h2{font-size:clamp(2rem,3.9vw,3.3rem);letter-spacing:-.035em} .sub{color:var(--muted);max-width:44em;margin-top:14px}
+.tile button{position:relative;display:block;width:100%;padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--surface-2);cursor:pointer;aspect-ratio:16/9;box-shadow:0 0 0 1px var(--line);transition:box-shadow .2s} .tile button:hover{box-shadow:0 0 0 2px var(--gold)}
+.tile video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pill{position:absolute;right:14px;bottom:14px;display:flex;align-items:center;gap:8px;padding:7px 14px 7px 12px;border-radius:99px;background:rgb(9 12 16/.78);color:#fff;font-weight:600;font-size:.88rem;font-variant-numeric:tabular-nums;transition:background .15s,color .15s} .pill svg{width:11px;height:11px} .tile button:hover .pill{background:var(--gold);color:var(--gold-ink)}
+.strip .pill{right:auto;left:12px;bottom:7px;padding:3px 11px 3px 10px;font-size:.8rem}
+.tile figcaption{padding:13px 2px 0} .tile b{display:block;font-size:1.22rem;font-weight:700;letter-spacing:-.015em} .tile figcaption span{display:block;color:var(--muted);font-size:.95rem;line-height:1.5;margin-top:4px}
+.mol{display:grid;grid-template-columns:minmax(0,2.09fr) minmax(0,1fr);gap:28px 24px;margin-top:36px} .mol .big{grid-row:span 2;display:flex;flex-direction:column} .mol .big button{flex:1;aspect-ratio:auto;min-height:340px}
+.fin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.05fr);grid-template-rows:auto 1fr;gap:28px clamp(24px,3.4vw,52px)} .fbig{grid-column:2;grid-row:1/span 2;display:grid;gap:28px} .fin .tall{align-self:end} .fin .tall button{aspect-ratio:6/7} .fin .strip button{aspect-ratio:24/11}
+.looks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px;margin-top:36px} .looks button{aspect-ratio:9/16}
+.mhead{display:flex;align-items:end;justify-content:space-between;gap:20px 40px;flex-wrap:wrap} .more{list-style:none;margin:32px 0 0;padding:4px 4px 16px;display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-color:#3a4250 transparent} .more li{flex:none;width:min-content;scroll-snap-align:start} .more a{display:block;color:inherit;text-decoration:none} .more img{display:block;height:210px;width:auto;max-width:none;border-radius:12px;object-fit:cover;background:var(--surface-2);box-shadow:0 0 0 1px var(--line);transition:box-shadow .2s} .more a:hover img{box-shadow:0 0 0 2px var(--gold)} .more b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;line-height:1.35;margin-top:12px;font-size:.98rem} .more span{display:block;color:var(--muted);font-size:.9rem;margin-top:3px}
+.trace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);margin-top:36px;border-radius:18px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--line)}
+.claims{list-style:none;margin:0;padding:22px;display:grid;gap:10px;align-content:center} .claims button{display:flex;gap:14px;align-items:baseline;width:100%;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:none;line-height:1.45;cursor:pointer;transition:border-color .15s,background .15s} .claims button:hover{border-color:rgb(201 168 76/.5)} .claims button[aria-pressed=true]{border-color:var(--gold);background:#1d1a10} .claims i{font:700 .82rem "Space Mono",ui-monospace,monospace;color:var(--gold);flex:none}
+.src{padding:clamp(24px,3vw,40px);background:var(--surface-2);color:var(--muted);font-size:1.08rem;line-height:1.85} .src b{display:block;color:var(--ink);font-size:.95rem;font-weight:600;margin-bottom:8px} .src q{quotes:none;border-radius:4px;padding:2px 0;transition:background .2s,color .2s} .src q.on{color:#fff;background:rgb(201 168 76/.34)}
+.fine{color:var(--muted);font-size:.92rem;margin-top:16px}
+.stages{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:18px;counter-reset:n} .stages li{position:relative} .stages li:not(:last-child)::after{content:"";position:absolute;left:68px;right:-10px;top:28px;height:1px;background:linear-gradient(90deg,rgb(201 168 76/.75),rgb(201 168 76/.15))}
+.stages img{display:block;width:56px;height:56px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px rgb(201 168 76/.6);margin-bottom:18px} .stages b{display:block;font-size:1.12rem;font-weight:700;letter-spacing:-.01em;line-height:1.2} .stages span{display:block;color:var(--muted);font-size:.92rem;line-height:1.5;margin-top:6px} .stages i{display:block;font-style:normal;font-size:.86rem;margin-top:8px}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:36px clamp(28px,5vw,80px);align-items:start} .mail{display:inline-block;margin-top:26px;font:700 clamp(1.25rem,2vw,1.6rem)/1.3 Urbanist,system-ui,sans-serif;letter-spacing:-.015em;text-underline-offset:5px;text-decoration-thickness:1px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px;padding:clamp(20px,2.6vw,34px);border-radius:18px;background:var(--surface);box-shadow:0 0 0 1px var(--line)} .form label{display:grid;gap:7px;font-weight:600;font-size:.95rem} .form .all{grid-column:1/-1}
+.form input:not([type=checkbox]),.form select,.form textarea{width:100%;min-height:48px;padding:11px 14px;border:1px solid #6b7484;border-radius:10px;background:var(--surface-2);color:var(--ink);font:inherit;font-weight:400;font-size:1rem} .form textarea{min-height:140px;resize:vertical} .form :user-invalid{border-color:#f08a7e} .form .btn{justify-self:start} .form .btn:disabled{opacity:.6;cursor:default} .said{margin:0} .said.bad{color:#ffb4aa}
+footer{margin-top:clamp(64px,9vw,120px);border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:.92rem} footer .row{display:flex;justify-content:space-between;gap:10px 30px;flex-wrap:wrap} details{margin-top:18px} summary{cursor:pointer;color:var(--ink);font-weight:600;width:max-content} details ul{padding-left:1.2em;max-width:60em;line-height:1.6} details li{margin:5px 0;overflow-wrap:anywhere}
+dialog{border:0;padding:0;background:none;color:var(--ink);max-width:none;max-height:none;width:100vw;height:100dvh;margin:0} dialog[open]{display:grid;place-items:center} dialog::backdrop{background:rgb(4 6 8/.93)}
+.box{display:flex;flex-direction:column;gap:14px;width:max-content;max-width:94vw} .box video{display:block;align-self:center;max-width:min(94vw,1280px);max-height:80dvh;border-radius:12px;background:#000} .box .cap{display:flex;align-items:center;gap:16px;justify-content:space-between} .box .cap b{display:block} .box .cap span{color:var(--muted);font-size:.92rem}
+@media(max-width:1100px){.stages{grid-template-columns:1fr;gap:0} .stages li{display:flex;gap:20px;padding-bottom:26px} .stages img{margin:0;flex:none} .stages li:not(:last-child)::after{left:28px;right:auto;top:62px;bottom:4px;width:1px;height:auto;background:rgb(201 168 76/.4)}}
+@media(max-width:900px){.mol,.fin,.trace,.contact{grid-template-columns:minmax(0,1fr)} .mol .big button{min-height:0;aspect-ratio:16/10} .fin{grid-template-rows:none} .fbig{grid-column:1;grid-row:auto} .fin .tall{max-width:300px} .looks{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px} .claims{padding:14px}}
+@media(max-width:700px){body{font-size:16px} .hero video{right:0;width:100%;height:78%} .hero::after{background:linear-gradient(0deg,var(--bg) 24%,rgb(9 12 16/.82) 44%,transparent 72%),linear-gradient(180deg,rgb(9 12 16/.55),transparent 16%)} .hello{justify-content:flex-end;padding-bottom:36px} .bar nav a:not(.keep){display:none} .bar{gap:16px} .form{grid-template-columns:minmax(0,1fr)} .lede{font-size:1.04rem;margin:18px 0 24px} .looks .tile b{font-size:1.05rem} .more img{height:172px} .pill{right:8px;bottom:8px;padding:4px 10px 4px 9px;gap:6px;font-size:.78rem} .strip .pill{left:8px;bottom:6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important}}
 </style>
 </head>
-<body>
-<nav><div class="wrap">
-  <a class="logo" href="./">PSciComm</a>
-  <a class="nav-link" href="https://deoyin.com/">Deoyin &amp; Company &#8599;</a>
-</div></nav>
-<header><div class="wrap">
-  <div class="eyebrow">Science communication</div>
-  <h1>PSciComm</h1>
-  <p class="sub">Short visual explainers that make medicine, pharmacy and the life sciences clear, from the cell to the bedside.</p>
-</div></header>
-<main class="wrap">
-  <div class="label">10 videos</div>
-  <section class="videos">
-    <article class="video-card" id="one_ratio_flat_bio">
-      <div class="video-frame" style="--ar: 1920 / 1080; --poster: url('https://res.cloudinary.com/dlfs6onbf/video/upload/so_10p,w_720/v1796571633/one_ratio_flat_bio.jpg')">
-        <video controls preload="none" playsinline poster="https://res.cloudinary.com/dlfs6onbf/video/upload/so_10p,w_720/v1796571633/one_ratio_flat_bio.jpg" aria-label="One Ratio">
-          <source src="https://res.cloudinary.com/dlfs6onbf/video/upload/q_auto/v1796571633/one_ratio_flat_bio.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="video-body">
-        <div class="video-meta"><span>10</span><span>4:45</span></div>
-        <h2 class="video-title">One Ratio</h2>
-        <p class="video-subtitle">Where 20 : 1 actually comes from</p>
-        <p class="video-desc">Blood holds about 20 bicarbonate ions for every molecule of dissolved CO₂, and that ratio is what keeps pH near 7.4. But why 20? Because the pK of the bicarbonate buffer is 6.1, blood sits 1.3 units above it, and log 20 is 1.3 — the ratio is what buys those units. From there, three acid–base disorders from Guyton&#x27;s clinical pages, each one moving a single term of the same equation. Every pH on screen is computed from the ions actually drawn, one dot to 0.2 mmol/L.</p>
-        <div class="video-credits"><p>Source: Guyton &amp; Hall Textbook of Medical Physiology, 14th ed. (Elsevier), Unit V, Ch. 31 &quot;Acid–Base Regulation&quot;: the bicarbonate buffer and the Henderson–Hasselbalch equation, and the clinical causes of acid–base disorders. Paraphrased. Metabolic alkalosis and the phosphate buffer are on these pages and are deliberately not in the film.</p><p>Drums: &quot;MuldjordKit&quot; by Lars Muldjord (CC BY 4.0).</p><p>Educational content only, not medical advice.</p></div>
-      </div>
-    </article>
-    <article class="video-card" id="pvat-news">
-      <div class="video-frame" style="--ar: 1920 / 1080; --poster: url('https://res.cloudinary.com/dlfs6onbf/video/upload/so_10p,w_720/v1796492412/pvat-news.jpg')">
-        <video controls preload="none" playsinline poster="https://res.cloudinary.com/dlfs6onbf/video/upload/so_10p,w_720/v1796492412/pvat-news.jpg" aria-label="The Fat That Feeds the Uterus">
-          <source src="https://res.cloudinary.com/dlfs6onbf/video/upload/q_auto/v1796492412/pvat-news.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="video-body">
-        <div class="video-meta"><span>09</span><span>2:19</span></div>
-        <h2 class="video-title">The Fat That Feeds the Uterus</h2>
-        <p class="video-subtitle">What one layer of perivascular fat does to uterine blood flow in pregnancy</p>
-        <p class="video-desc">Take away one layer of fat from around the uterine artery, and uterine blood flow falls by roughly 40% in pregnancy only. A two-minute look at perivascular adipose tissue and the uterine circulation, built on Figure 2 of my own J Physiol 2019 study, including the ex vivo result that appears to contradict the in vivo one. Healthy rats. Not preeclampsia, and removing the tissue is not a treatment.</p>
-      </div>
-    </article>
-    <article class="video-card" id="celldeath">
-      <div class="video-frame" style="--ar: 1920 / 1080; --poster: url('https://res.cloudinary.com/dlfs6onbf/video/upload/so_10p,w_720/v1795483315/celldeath.jpg')">
-        <video controls preload="none" playsinline poster="https://res.cloudinary.com/dlfs6onbf/video/upload/so_10p,w_720/v1795483315/celldeath.jpg" aria-label="Two Ways a Cell Dies">
-          <source src="https://res.cloudinary.com/dlfs6onbf/video/upload/q_auto/v1795483315/celldeath.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="video-body">
-        <div class="video-meta"><span>08</span><span>2:26</span></div>
-        <h2 class="video-title">Two Ways a Cell Dies</h2>
-        <p class="video-subtitle">Ischemic Stroke Cell-Death Sequelae</p>
-        <p class="video-desc">When blood flow stops, a neuron doesn&#x27;t just &quot;die&quot;; it takes one of two routes, and which one depends on how severe the injury is.</p>
-        <details class="video-more"><summary>In this video</summary><p class="video-para">This 2½-minute explainer follows the whole cell-death cascade of ischemic stroke on a single map: ATP collapse stalls the Na⁺/K⁺-ATPase, Na⁺ and Cl⁻ pour in and water follows into cytotoxic edema, depolarization opens NMDA receptors, and Ca²⁺ floods the cytosol. From there the cascade forks — severe injury fragments DNA and ends in necrosis; less severe injury runs the controlled programme.</p><p class="video-para">Both apoptotic routes are drawn in full. Intrinsic: Ca²⁺ and oxidative stress dephosphorylate P-Bad; Bad neutralizes Bcl-2; Bax opens a pore in the outer mitochondrial membrane; cytochrome c escapes and assembles the apoptosome with Apaf-1, which switches on caspase 3 while Smac binds the IAPs and lifts the brake they hold on it. Extrinsic: a death ligand binds its receptor, FADD recruits pro-caspase 8, and caspase 8 cleaves caspase 3 directly. Both routes converge on caspase 3. HSP70 pushes back at four separate points.</p><p class="video-audience">For medical and pharmacy students.</p></details>
-        <div class="video-credits"><p>A teaching schematic, not to scale, and not a quantitative model.</p><p>Music includes the Salamander Grand Piano by Alexander Holm (CC BY 3.0).</p><p>Educational content only, not medical advice.</p></div>
-      </div>
-    </article>
-    <article class="video-card" id="ama-inserts">
-      <div class="video-frame" style="--ar: 1920 / 1080; --poster: url('https://res.cloudinary.com/dlfs6onbf/video/upload/so_10p,w_720/v1795471158/ama-inserts.jpg')">
-        <video controls preload="none" playsinline poster="https://res.cloudinary.com/dlfs6onbf/video/upload/so_10p,w_720/v1795471158/ama-inserts.jpg" aria-label="Stroke, Swallowing &amp; Tube Feeding: 3 Things Families Need to Know">
-          <source src="https://res.cloudinary.com/dlfs6onbf/video/upload/q_auto/v1795471158/ama-inserts.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="video-body">
-        <div class="video-meta"><span>07</span><span>1:51</span></div>
-        <h2 class="video-title">Stroke, Swallowing &amp; Tube Feeding: 3 Things Families Need to Know</h2>
-        <p class="video-subtitle">Aspiration, Pill Crushing &amp; Medicare</p>
-        <p class="video-desc">Ama&#x27;s stroke left her unable to swallow safely. This case-based explainer walks through three practical questions her care team and family faced.</p>
-        <details class="video-more"><summary>In this video</summary><ul><li>Silent aspiration: food or liquid can enter the airway with no cough. Bedside checks can miss it; an X-ray swallow study can show it.</li><li>Crush or not? Extended-release tablets must never be crushed. Example: the metoprolol succinate ER label says &quot;do not crush&quot;. Give one medicine at a time, flushed with water before, between and after.</li><li>Who pays? Under Original Medicare, home tube feeding is covered by Part B as a prosthetic device: 20% after the Part B deductible. &quot;Permanent&quot; means long and indefinite duration, not &quot;can never improve&quot;.</li></ul><p class="video-audience">For nursing, pharmacy and medical students, and for families navigating stroke care.</p></details>
-        <div class="video-credits"><p>Sources: CMS LCD L38955 and Policy Article A58833 (Enteral Nutrition); Medicare.gov, Prosthetic devices; DailyMed metoprolol succinate ER label; ISMP &quot;Do Not Crush&quot; list; ASPEN Safe Practices for Enteral Nutrition (2017); AHA/ASA acute ischemic stroke guidelines (2019). Coverage rules as of November 2026; Medicare Advantage and supplemental plans differ.</p><p>Images: &quot;Normal barium swallow animation&quot; by Hellerhoff, derivative by Anka Friedrich (CC BY 4.0), shown as an illustration of a normal swallow; &quot;Pill crushers&quot; by Mcapdevila (CC BY 4.0); &quot;Medicine Drug Pills on Plate&quot; by epSos.de (CC BY 2.0); hospital corridor and tablet photos (CC0).</p><p>Drums: &quot;MuldjordKit&quot; by Lars Muldjord (CC BY 4.0).</p><p>Narration uses a synthetic voice.</p><p>Ama Boateng, her family and care team are fictional.</p><p>Educational content only, not medical, legal or insurance advice. Ask your care team and plan about your situation.</p></div>
-      </div>
-    </article>
-    <article class="video-card" id="deafness">
-      <div class="video-frame" style="--ar: 1080 / 1920; --poster: url('https://res.cloudinary.com/dlfs6onbf/video/upload/so_10p,w_720/v1795470758/deafness.jpg')">
-        <video controls preload="none" playsinline poster="https://res.cloudinary.com/dlfs6onbf/video/upload/so_10p,w_720/v1795470758/deafness.jpg" aria-label="Two Routes to the Cochlea: Types of Deafness Explained">
-          <source src="https://res.cloudinary.com/dlfs6onbf/video/upload/q_auto/v1795470758/deafness.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="video-body">
-        <div class="video-meta"><span>06</span><span>1:22</span></div>
-        <h2 class="video-title">Two Routes to the Cochlea: Types of Deafness Explained</h2>
-        <p class="video-subtitle">Weber, Rinne &amp; Cochlear Implants</p>
-        <p class="video-desc">Sound reaches the cochlea by two routes: through air and the ossicles, or through the bones of the skull. Every type of deafness, both tuning-fork tests, and the cochlear implant make sense once you know which route is broken.</p>
-        <details class="video-more"><summary>In this video</summary><ul><li>Conduction deafness: a block in the outer or middle ear. Bone conduction still works, so it&#x27;s never total.</li><li>Sensorineural deafness: damaged spiral-organ hair cells or cochlear nerve (e.g. acoustic neurinoma), so both routes fail</li><li>Weber test: fork on the mid-forehead; heard in the normal ear (nerve deafness) or louder in the affected ear (conduction deafness)</li><li>Rinne test: air vs bone; normally air &gt; bone; bone &gt; air in conduction deafness; both reduced in sensorineural loss</li><li>Cochlear implants: microphone → receiver under the skin → electrode array; each frequency activates its own electrodes, and patients relearn to hear</li></ul><p class="video-audience">For medical and pharmacy students: neuroscience, ENT, clinical examination, and USMLE / NAPLEX / PLAB revision.</p></details>
-        <div class="video-credits"><p>Source: Young PA, Young PH, Tolbert DL. Basic Clinical Neuroscience, 3rd ed. (Wolters Kluwer), pp. 165–168, paraphrased. Rinne results in hearing loss and the cochlea&#x27;s frequency map are standard clinical teaching.</p><p>Drums: &quot;MuldjordKit&quot; by Lars Muldjord (CC BY 4.0).</p><p>Narration uses a synthetic voice.</p><p>Educational content only, not medical advice.</p></div>
-      </div>
-    </article>
-    <article class="video-card" id="two-roads-news">
-      <div class="video-frame" style="--ar: 1920 / 1080; --poster: url('https://res.cloudinary.com/dlfs6onbf/video/upload/so_10p,w_720/v1795470487/two-roads-news.jpg')">
-        <video controls preload="none" playsinline poster="https://res.cloudinary.com/dlfs6onbf/video/upload/so_10p,w_720/v1795470487/two-roads-news.jpg" aria-label="Two Roads to a Damaged Artery: How Cholesterol &amp; Hypertension Drive Atherosclerosis">
-          <source src="https://res.cloudinary.com/dlfs6onbf/video/upload/q_auto/v1795470487/two-roads-news.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="video-body">
-        <div class="video-meta"><span>05</span><span>0:57</span></div>
-        <h2 class="video-title">Two Roads to a Damaged Artery: How Cholesterol &amp; Hypertension Drive Atherosclerosis</h2>
-        <p class="video-subtitle">NOX2, Angiotensin II &amp; ROS</p>
-        <p class="video-desc">In this real human artery, one side of the wall is more than five times thicker than the other: 0.25 mm here, 1.36 mm there. What builds it? Two roads that meet in the same damaged wall.</p>
-        <details class="video-more"><summary>In this video</summary><ul><li>A real human coronary artery section, measured: the thickening and its fat-laden cells</li><li>Road 1: high cholesterol → ↑ NOX2 oxidase → reactive oxygen species</li><li>Road 2: hypertension → angiotensin II → AT1 receptor → ↑ NADPH oxidases</li><li>Where they meet: ↓ nitric oxide, sticky white cells and platelets, inflammation → endothelial dysfunction</li><li>The mouse evidence: block either road (NOX2 or AT1R knockout) and most of the damage is blunted</li></ul><p class="video-audience">Atherosclerosis underlies both coronary and cerebral artery disease. For medical and pharmacy students: cardiovascular and stroke pathophysiology, and USMLE / NAPLEX / PLAB revision.</p></details>
-        <div class="video-credits"><p>Source: Stroke: Pathophysiology, Diagnosis, and Management, 7th ed. (Grotta et al., Elsevier), Ch. 1 and Fig. 1.1, paraphrased and redrawn.</p><p>Images: The GTEx Project, GTEX-13S86-0525, via NCI Imaging Data Commons (CC BY 4.0); &quot;Lab mice&quot; by Understanding Animal Research (CC BY 2.0, illustrative); &quot;Blood pressure monitoring&quot; by rawpixel.com (CC0).</p><p>Wall measurements made on the GTEx image itself.</p><p>Drums: &quot;MuldjordKit&quot; by Lars Muldjord (CC BY 4.0).</p><p>Educational content only, not medical advice.</p></div>
-      </div>
-    </article>
-    <article class="video-card" id="thrombus">
-      <div class="video-frame" style="--ar: 1920 / 1080; --poster: url('https://res.cloudinary.com/dlfs6onbf/video/upload/so_10p,w_720/v1795470119/thrombus.jpg')">
-        <video controls preload="none" playsinline poster="https://res.cloudinary.com/dlfs6onbf/video/upload/so_10p,w_720/v1795470119/thrombus.jpg" aria-label="From Platelets to Plasmin: A Clot in 60 Seconds">
-          <source src="https://res.cloudinary.com/dlfs6onbf/video/upload/q_auto/v1795470119/thrombus.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="video-body">
-        <div class="video-meta"><span>04</span><span>1:00</span></div>
-        <h2 class="video-title">From Platelets to Plasmin: A Clot in 60 Seconds</h2>
-        <p class="video-subtitle">Thrombin, Fibrin &amp; t-PA</p>
-        <p class="video-desc">Inside a brain artery, a clot is built step by step, from the first platelets to the fibrin that holds it together, and the plasmin that can break it apart. Drawn in colored pencil.</p>
-        <details class="video-more"><summary>In this video</summary><ul><li>Damaged lining: platelets stick first; in fast arterial flow, clots are platelet-rich</li><li>The platelet surface as a workbench: factors V and VIII speed thrombin generation</li><li>Thrombin cuts fibrinogen into fibrin, the clot&#x27;s scaffold</li><li>Factor XIII, switched on by thrombin, cross-links the strands</li><li>t-PA from the lining turns plasminogen into plasmin on the clot surface, and fragments can travel downstream</li><li>Why fibrin content and cross-linking may affect how well clot-dissolving drugs work</li></ul><p class="video-audience">For medical and pharmacy students: hematology, stroke, and USMLE / NAPLEX / PLAB revision.</p></details>
-        <div class="video-credits"><p>Source: Stroke: Pathophysiology, Diagnosis, and Management, 7th ed. (Grotta et al., Elsevier), Ch. 2, &quot;Thrombus formation&quot;, and Fig. 2.2, paraphrased and redrawn. A teaching schematic, not to scale.</p><p>Educational content only, not medical advice.</p></div>
-      </div>
-    </article>
-    <article class="video-card" id="thrombus-news">
-      <div class="video-frame" style="--ar: 1920 / 1080; --poster: url('https://res.cloudinary.com/dlfs6onbf/video/upload/so_10p,w_720/v1795469745/thrombus-news.jpg')">
-        <video controls preload="none" playsinline poster="https://res.cloudinary.com/dlfs6onbf/video/upload/so_10p,w_720/v1795469745/thrombus-news.jpg" aria-label="Thrombus Formation in 60 Seconds">
-          <source src="https://res.cloudinary.com/dlfs6onbf/video/upload/q_auto/v1795469745/thrombus-news.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="video-body">
-        <div class="video-meta"><span>03</span><span>0:58</span></div>
-        <h2 class="video-title">Thrombus Formation in 60 Seconds</h2>
-        <p class="video-subtitle">Real Histology</p>
-        <p class="video-desc">About three quarters of this clot is pale fibrin, and only a quarter red cells. Real microscope images show how a thrombus is built, and why that matters for clot-dissolving drugs.</p>
-        <details class="video-more"><summary>In this video</summary><ul><li>A real clot cut open: layered bands of fibrin and red cells</li><li>Up close: the fibrin net that traps red cells (electron micrograph)</li><li>Fast arterial flow → platelet-rich clots; slow flow → fibrin-rich</li><li>The chain: tenase and prothrombinase on the platelet surface → thrombin → fibrin, cross-linked by factor XIIIa</li><li>t-PA and plasmin break fibrin down, and why fibrin content and cross-linking may affect how well clot-dissolving drugs work</li></ul><p class="video-audience">For medical and pharmacy students: hematology, stroke, and USMLE / NAPLEX / PLAB revision.</p></details>
-        <div class="video-credits"><p>Source: Stroke: Pathophysiology, Diagnosis, and Management, 7th ed. (Grotta et al., Elsevier), Ch. 2, &quot;Thrombus formation&quot;, paraphrased.</p><p>Images: Mikael Häggström, M.D. (CC0); Janice Carr, CDC (public domain).</p><p>The 74% / 26% split is a colour count on one slide, an estimate (about ±3%), not a lab measurement.</p><p>Drums: &quot;MuldjordKit&quot; by Lars Muldjord (CC BY 4.0).</p><p>Educational content only, not medical advice.</p></div>
-      </div>
-    </article>
-    <article class="video-card" id="cbf">
-      <div class="video-frame" style="--ar: 1080 / 1920; --poster: url('https://res.cloudinary.com/dlfs6onbf/video/upload/so_10p,w_720/v1795467154/cbf.jpg')">
-        <video controls preload="none" playsinline poster="https://res.cloudinary.com/dlfs6onbf/video/upload/so_10p,w_720/v1795467154/cbf.jpg" aria-label="Cerebral Autoregulation Explained: How the Brain Holds Its Blood Flow">
-          <source src="https://res.cloudinary.com/dlfs6onbf/video/upload/q_auto/v1795467154/cbf.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="video-body">
-        <div class="video-meta"><span>02</span><span>1:59</span></div>
-        <h2 class="video-title">Cerebral Autoregulation Explained: How the Brain Holds Its Blood Flow</h2>
-        <p class="video-subtitle">CPP, CVR &amp; Carotid Stenosis</p>
-        <p class="video-desc">Between 70 and 150 mmHg of perfusion pressure, cerebral blood flow barely changes. Here&#x27;s how the brain does it, and when it fails.</p>
-        <details class="video-more"><summary>In this video</summary><ul><li>The autoregulation plateau: flow falls ≤ 18%, then steeply outside 70–150 mmHg</li><li>The lever: arteriolar diameter, cerebrovascular resistance (CVR), a ~10 s lag, and the rise in CBV</li><li>Myogenic vs metabolic control: why local oxygen wins in vivo</li><li>Chronic hypertension shifts the curve: lower limit 100–120 mmHg, and why that matters for ischemia</li><li>Local CPP, not MAP: CPP = MAP − ICP</li><li>Finite capacity: autoregulation lost in hypercapnia, anemia, hypoxemia</li><li>Carotid stenosis: no effect until 60–70%, and the role of collaterals</li></ul><p class="video-audience">For medical and pharmacy students: neurology, physiology, and USMLE / NAPLEX / PLAB revision.</p></details>
-        <div class="video-credits"><p>Source: Stroke: Pathophysiology, Diagnosis, and Management, 7th ed. (Grotta et al., Elsevier), pp. 29–30, paraphrased. Curves are schematic.</p><p>Drums: &quot;MuldjordKit&quot; by Lars Muldjord (CC BY 4.0).</p><p>Educational content only, not medical advice.</p></div>
-      </div>
-    </article>
-    <article class="video-card" id="isch-flat">
-      <div class="video-frame" style="--ar: 1080 / 1920; --poster: url('https://res.cloudinary.com/dlfs6onbf/video/upload/so_10p,w_720/v1795463290/isch-flat.jpg')">
-        <video controls preload="none" playsinline poster="https://res.cloudinary.com/dlfs6onbf/video/upload/so_10p,w_720/v1795463290/isch-flat.jpg" aria-label="Ischemic Stroke: What Happens in the First 24 Hours">
-          <source src="https://res.cloudinary.com/dlfs6onbf/video/upload/q_auto/v1795463290/isch-flat.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="video-body">
-        <div class="video-meta"><span>01</span><span>2:28</span></div>
-        <h2 class="video-title">Ischemic Stroke: What Happens in the First 24 Hours</h2>
-        <p class="video-subtitle">CBF, OEF &amp; the Penumbra</p>
-        <p class="video-desc">By 24 hours, blood flow at the center of an ischemic stroke drops below 20% of normal. Here&#x27;s how it gets there, step by step.</p>
-        <details class="video-more"><summary>In this video</summary><ul><li>How the brain compensates first: arteriolar dilation, rising OEF, CBV and MTT (Fig. 3.7)</li><li>Core vs rim: why flow falls most in the central territory and collaterals protect the edges</li><li>The timeline: CBF, CMRO₂ and OEF from 1 hour to 24 hours and beyond</li><li>The rim of high oxygen extraction, lasting up to 16 hours, and its variable fate</li><li>Spontaneous recanalization, luxury perfusion, and the chronic infarct</li></ul><p class="video-audience">For medical and pharmacy education: neurology, neuropharmacology and USMLE / NAPLEX / PLAB revision.</p></details>
-        <div class="video-credits"><p>Source: Stroke: Pathophysiology, Diagnosis, and Management, 7th ed. (Grotta et al., Elsevier), pp. 30–31, paraphrased. Graphs are schematic, after Fig. 3.7.</p><p>Music includes the Salamander Grand Piano by Alexander Holm (CC BY 3.0).</p><p>Educational content only, not medical advice.</p></div>
-      </div>
-    </article>
-  </section>
+<body id="top">
+<a class="skip" href="#films">Skip to the films</a>
+<header class="hero">
+  <video id="hero" muted loop playsinline preload="none" poster="assets/hero.jpg" aria-hidden="true" tabindex="-1"></video>
+  <div class="wrap bar"><a class="brand" href="#top"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M5 4v25h25" fill="none" stroke="rgb(255 255 255/.62)" stroke-width="2.2" stroke-linecap="square"/><path d="M8 25.5C16 25.5 14.5 9 29 9" fill="none" stroke="#c9a84c" stroke-width="2.8" stroke-linecap="round"/><circle cx="16.2" cy="17.4" r="2.6" fill="#ffffff"/></svg><span>PSciComm Studio</span></a><nav aria-label="Page"><a href="#films">Films</a><a href="#more">More films</a><a href="#trace">Tracing</a><a href="#stages">Stages</a><a class="keep" href="#contact">Contact</a></nav><a class="btn small" id="enter" href="/" hidden>Open the studio</a></div>
+  <div class="wrap hello">
+    <h1><span>Every claim traced,</span> <span>every stage approved.</span></h1>
+    <p class="lede">PSciComm Studio turns a paper or a brief into a film, a poster, a slide deck or a plain-language summary. An AI team does the work, and a person approves every stage.</p>
+    <div class="acts"><button class="btn" type="button" data-film="assets/test-dna.mp4" data-poster="assets/hero.jpg" data-title="A mark on DNA" data-note="Style test. Not expert-reviewed."><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2v9.6L10.8 6z" fill="currentColor"/></svg>Play the DNA film</button><a class="btn line" href="#films">See the films</a></div>
+  </div>
+</header>
+<main>
+<section class="s wrap" id="films" aria-labelledby="h-mol">
+  <h2 id="h-mol">Molecules and cells, up close</h2>
+  <p class="sub">The two proteins here take their shapes from published structures. Everything is modelled in code and lit like a film set.</p>
+  <div class="mol">
+    <figure class="tile big"><button type="button" data-film="assets/test-receptor.mp4" data-poster="assets/loop-receptor.jpg" data-note="Style test. Not expert-reviewed." aria-label="Play Adrenaline finds its receptor, 0:08"><video muted loop playsinline preload="none" poster="assets/loop-receptor.jpg" data-src="assets/loop-receptor.mp4" tabindex="-1" aria-hidden="true"></video><span class="pill"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2v9.6L10.8 6z" fill="currentColor"/></svg>0:08</span></button><figcaption><b>Adrenaline finds its receptor</b><span>The β2-adrenergic receptor in a cut membrane, from PDB 4LDO.</span></figcaption></figure>
+    <figure class="tile "><button type="button" data-film="assets/test-dna.mp4" data-poster="assets/loop-dna.jpg" data-note="Style test. Not expert-reviewed." aria-label="Play A mark on DNA, 0:10"><video muted loop playsinline preload="none" poster="assets/loop-dna.jpg" data-src="assets/loop-dna.mp4" tabindex="-1" aria-hidden="true"></video><span class="pill"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2v9.6L10.8 6z" fill="currentColor"/></svg>0:10</span></button><figcaption><b>A mark on DNA</b><span>An enzyme grips DNA, adds two methyl groups and lets go. From PDB 5YX2.</span></figcaption></figure>
+    <figure class="tile "><button type="button" data-film="assets/test-cell.mp4" data-poster="assets/loop-cell.jpg" data-note="Style test. Not expert-reviewed." aria-label="Play It finds the wall, 0:07"><video muted loop playsinline preload="none" poster="assets/loop-cell.jpg" data-src="assets/loop-cell.mp4" tabindex="-1" aria-hidden="true"></video><span class="pill"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2v9.6L10.8 6z" fill="currentColor"/></svg>0:07</span></button><figcaption><b>It finds the wall</b><span>A white blood cell rolls along a vessel wall.</span></figcaption></figure>
+  </div>
+  <p class="fine">Short style tests, simplified and not to scale. Their words have not been expert-reviewed.</p>
+</section>
+<section class="s wrap" aria-labelledby="h-fin">
+  <div class="fin">
+    <div class="fhead">
+      <h2 id="h-fin">Finished films</h2>
+      <p class="sub">Three complete films on how drugs act, made for health professionals. AI-assisted. Claims and script reviewed by the author or domain-specific experts.</p>
+    </div>
+    <div class="fbig">
+      <figure class="tile "><button type="button" data-film="assets/film-drug-effect.mp4" data-poster="assets/loop-drug-effect.jpg" data-note="AI-assisted. Claims and script reviewed by the author or domain-specific experts." aria-label="Play The nature of drug effect, 2:55"><video muted loop playsinline preload="none" poster="assets/loop-drug-effect.jpg" data-src="assets/loop-drug-effect.mp4" tabindex="-1" aria-hidden="true"></video><span class="pill"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2v9.6L10.8 6z" fill="currentColor"/></svg>2:55</span></button><figcaption><b>The nature of drug effect</b><span>From the first receptor signal to lasting changes in cells and tissue.</span></figcaption></figure>
+      <figure class="tile strip"><button type="button" data-film="assets/film-receptors.mp4" data-poster="assets/loop-clinician.jpg" data-note="AI-assisted. Claims and script reviewed by the author or domain-specific experts." aria-label="Play The four major receptor superfamilies, 2:49"><video muted loop playsinline preload="none" poster="assets/loop-clinician.jpg" data-src="assets/loop-clinician.mp4" tabindex="-1" aria-hidden="true"></video><span class="pill"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2v9.6L10.8 6z" fill="currentColor"/></svg>2:49</span></button><figcaption><b>The four major receptor superfamilies</b><span>Laid out like a journal page, with numbered figures.</span></figcaption></figure>
+    </div>
+    <figure class="tile tall"><button type="button" data-film="assets/film-desensitization.mp4" data-poster="assets/loop-desensitization.jpg" data-note="AI-assisted. Claims and script reviewed by the author or domain-specific experts." aria-label="Play Desensitization and drug tolerance, 3:37"><video muted loop playsinline preload="none" poster="assets/loop-desensitization.jpg" data-src="assets/loop-desensitization.mp4" tabindex="-1" aria-hidden="true"></video><span class="pill"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2v9.6L10.8 6z" fill="currentColor"/></svg>3:37</span></button><figcaption><b>Desensitization and drug tolerance</b><span>Why the same drug can do less over time, one figure after another.</span></figcaption></figure>
+  </div>
+</section>
+<section class="s wrap" aria-labelledby="h-look">
+  <h2 id="h-look">A look for every subject</h2>
+  <p class="sub">The first two films share one kidney narration. Only the look changes.</p>
+  <div class="looks">
+    <figure class="tile "><button type="button" data-film="assets/test-vitrine.mp4" data-poster="assets/loop-vitrine.jpg" data-note="Style test. Not expert-reviewed." aria-label="Play The kidney, in a museum case, 0:48"><video muted loop playsinline preload="none" poster="assets/loop-vitrine.jpg" data-src="assets/loop-vitrine.mp4" tabindex="-1" aria-hidden="true"></video><span class="pill"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2v9.6L10.8 6z" fill="currentColor"/></svg>0:48</span></button><figcaption><b>The kidney, in a museum case</b><span>One lit object, very few words.</span></figcaption></figure>
+    <figure class="tile "><button type="button" data-film="assets/test-atlas.mp4" data-poster="assets/loop-atlas.jpg" data-note="Style test. Not expert-reviewed." aria-label="Play The kidney, as an atlas plate, 0:48"><video muted loop playsinline preload="none" poster="assets/loop-atlas.jpg" data-src="assets/loop-atlas.mp4" tabindex="-1" aria-hidden="true"></video><span class="pill"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2v9.6L10.8 6z" fill="currentColor"/></svg>0:48</span></button><figcaption><b>The kidney, as an atlas plate</b><span>Warm paper and engraved type.</span></figcaption></figure>
+    <figure class="tile "><button type="button" data-film="assets/test-earth.mp4" data-poster="assets/loop-earth.jpg" data-note="Style test. Not expert-reviewed." aria-label="Play Why sinkholes appear overnight, 0:49"><video muted loop playsinline preload="none" poster="assets/loop-earth.jpg" data-src="assets/loop-earth.mp4" tabindex="-1" aria-hidden="true"></video><span class="pill"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2v9.6L10.8 6z" fill="currentColor"/></svg>0:49</span></button><figcaption><b>Why sinkholes appear overnight</b><span>The ground, cut open.</span></figcaption></figure>
+    <figure class="tile "><button type="button" data-film="assets/test-inhaler.mp4" data-poster="assets/loop-inhaler.jpg" data-note="Style test. Not expert-reviewed." aria-label="Play How an inhaler works, 0:30"><video muted loop playsinline preload="none" poster="assets/loop-inhaler.jpg" data-src="assets/loop-inhaler.mp4" tabindex="-1" aria-hidden="true"></video><span class="pill"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2v9.6L10.8 6z" fill="currentColor"/></svg>0:30</span></button><figcaption><b>How an inhaler works</b><span>A device, cut open.</span></figcaption></figure>
+  </div>
+  <p class="fine">Style tests. Not expert-reviewed.</p>
+</section>
+<section class="s wrap" id="more" aria-labelledby="h-more">
+  <div class="mhead"><div><h2 id="h-more">More films</h2><p class="sub">Short explainers on medicine, pharmacy and the life sciences.</p></div><a class="btn line" href="films/">See all of them</a></div>
+  <ul class="more">
+    <!-- more-films:start (build_page.py fills this) -->
+    <li><a href="films/#one_ratio_flat_bio"><img src="https://res.cloudinary.com/dlfs6onbf/video/upload/so_10p,w_720/v1796571633/one_ratio_flat_bio.jpg" alt="" loading="lazy" style="aspect-ratio:1920/1080"><b>One Ratio</b><span>4:45</span></a></li>
+    <li><a href="films/#pvat-news"><img src="https://res.cloudinary.com/dlfs6onbf/video/upload/so_10p,w_720/v1796492412/pvat-news.jpg" alt="" loading="lazy" style="aspect-ratio:1920/1080"><b>The Fat That Feeds the Uterus</b><span>2:19</span></a></li>
+    <li><a href="films/#celldeath"><img src="https://res.cloudinary.com/dlfs6onbf/video/upload/so_10p,w_720/v1795483315/celldeath.jpg" alt="" loading="lazy" style="aspect-ratio:1920/1080"><b>Two Ways a Cell Dies</b><span>2:26</span></a></li>
+    <li><a href="films/#ama-inserts"><img src="https://res.cloudinary.com/dlfs6onbf/video/upload/so_10p,w_720/v1795471158/ama-inserts.jpg" alt="" loading="lazy" style="aspect-ratio:1920/1080"><b>Stroke, Swallowing &amp; Tube Feeding: 3 Things Families Need to Know</b><span>1:51</span></a></li>
+    <li><a href="films/#deafness"><img src="https://res.cloudinary.com/dlfs6onbf/video/upload/so_10p,w_720/v1795470758/deafness.jpg" alt="" loading="lazy" style="aspect-ratio:1080/1920"><b>Two Routes to the Cochlea: Types of Deafness Explained</b><span>1:22</span></a></li>
+    <li><a href="films/#two-roads-news"><img src="https://res.cloudinary.com/dlfs6onbf/video/upload/so_10p,w_720/v1795470487/two-roads-news.jpg" alt="" loading="lazy" style="aspect-ratio:1920/1080"><b>Two Roads to a Damaged Artery: How Cholesterol &amp; Hypertension Drive Atherosclerosis</b><span>0:57</span></a></li>
+    <li><a href="films/#thrombus"><img src="https://res.cloudinary.com/dlfs6onbf/video/upload/so_10p,w_720/v1795470119/thrombus.jpg" alt="" loading="lazy" style="aspect-ratio:1920/1080"><b>From Platelets to Plasmin: A Clot in 60 Seconds</b><span>1:00</span></a></li>
+    <li><a href="films/#thrombus-news"><img src="https://res.cloudinary.com/dlfs6onbf/video/upload/so_10p,w_720/v1795469745/thrombus-news.jpg" alt="" loading="lazy" style="aspect-ratio:1920/1080"><b>Thrombus Formation in 60 Seconds</b><span>0:58</span></a></li>
+    <li><a href="films/#cbf"><img src="https://res.cloudinary.com/dlfs6onbf/video/upload/so_10p,w_720/v1795467154/cbf.jpg" alt="" loading="lazy" style="aspect-ratio:1080/1920"><b>Cerebral Autoregulation Explained: How the Brain Holds Its Blood Flow</b><span>1:59</span></a></li>
+    <li><a href="films/#isch-flat"><img src="https://res.cloudinary.com/dlfs6onbf/video/upload/so_10p,w_720/v1795463290/isch-flat.jpg" alt="" loading="lazy" style="aspect-ratio:1080/1920"><b>Ischemic Stroke: What Happens in the First 24 Hours</b><span>2:28</span></a></li>
+    <!-- more-films:end -->
+  </ul>
+</section>
+<section class="s wrap" id="trace" aria-labelledby="h-tr">
+  <h2 id="h-tr">Nothing goes in without a source</h2>
+  <p class="sub">Every claim carries the exact sentence it came from. Pick one and see.</p>
+  <div class="trace"><ul class="claims">
+        <li><button type="button" data-q="qC4" aria-pressed="true"><i>C4</i><span>Mean midline shift at 72 hours: 3.1 mm with LMX-4 versus 4.9 mm with placebo.</span></button></li>
+        <li><button type="button" data-q="qC5" aria-pressed="false"><i>C5</i><span>Functional independence at 90 days: 34% with LMX-4 versus 26% with placebo.</span></button></li>
+        <li><button type="button" data-q="qC6" aria-pressed="false"><i>C6</i><span>Symptomatic hypoglycemia: 6% with LMX-4 versus 1% with placebo.</span></button></li>
+        <li><button type="button" data-q="qC7" aria-pressed="false"><i>C7</i><span>Mortality at 90 days: 18% with LMX-4 versus 22% with placebo.</span></button></li>
+      </ul><p class="src"><b>From the source text</b>Results: <q id="qC4" class=on>Mean midline shift was 3.1 mm with LMX-4 versus 4.9 mm with placebo.</q> <q id="qC5">Functional independence at 90 days (mRS 0 to 2) was reached by 34% of patients on LMX-4 and 26% on placebo.</q> <q id="qC6">Symptomatic hypoglycemia occurred in 6% versus 1%.</q> <q id="qC7">Mortality at 90 days was 18% versus 22%.</q> In a mouse model, LMX-4 reduced astrocyte swelling by 40%. Conclusions: LMX-4 reduced edema in this phase 2 trial; effects on function and mortality need confirmation in phase 3.</p></div>
+  <p class="fine">LMX-4 is a fictional drug, and this is a fictional trial, made to show how tracing works.</p>
+</section>
+<section class="s wrap" id="stages" aria-labelledby="h-st">
+  <h2 id="h-st">Seven stages, seven approvals</h2>
+  <p class="sub">The team are AI roles, not real people. Each finishes one stage, then stops until a person approves it. Expert sign-off is a separate step, by a real reviewer.</p>
+  <ol class="stages">
+      <li><img src="assets/team-priya.jpg" width="56" height="56" alt="" loading="lazy"><div><b>Intake and brief</b><span>The request, the audience and where it will be shown.</span><i>Priya Nair</i></div></li>
+      <li><img src="assets/team-lena.jpg" width="56" height="56" alt="" loading="lazy"><div><b>Source and claims</b><span>Every claim, with the sentence it came from.</span><i>Dr. Lena Hart</i></div></li>
+      <li><img src="assets/team-sol.jpg" width="56" height="56" alt="" loading="lazy"><div><b>Concept and snapshots</b><span>A pathway map and a storyboard.</span><i>Sol Rivera</i></div></li>
+      <li><img src="assets/team-kofi.jpg" width="56" height="56" alt="" loading="lazy"><div><b>Build plan</b><span>How the piece will be made.</span><i>Kofi Asante</i></div></li>
+      <li><img src="assets/team-devon.jpg" width="56" height="56" alt="" loading="lazy"><div><b>Build</b><span>The finished piece, tagged claim by claim.</span><i>Devon Brooks</i></div></li>
+      <li><img src="assets/team-lena.jpg" width="56" height="56" alt="" loading="lazy"><div><b>Accuracy review</b><span>Every word checked against the claims.</span><i>Dr. Lena Hart</i></div></li>
+      <li><img src="assets/team-priya.jpg" width="56" height="56" alt="" loading="lazy"><div><b>Compliance and delivery</b><span>What goes out, and what is still open.</span><i>Priya Nair</i></div></li>
+  </ol>
+</section>
+<section class="s wrap" id="contact" aria-labelledby="h-co">
+  <div class="contact">
+    <div><h2 id="h-co">Contact PSciComm</h2><p class="sub">Have a paper, a topic or a brief you want people to understand? Say what it is, who it is for and when you need it.</p><a class="mail" href="mailto:info@deoyin.com?subject=PSciComm%20enquiry">info@deoyin.com</a><p class="fine">Please leave out patient details and confidential material. We cannot give medical advice.</p></div>
+    <form class="form" id="cform" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="c5d61d59-04ce-40b8-8c84-6fbfcf729706"><input type="hidden" name="subject" value="New PSciComm enquiry"><input type="hidden" name="from_name" value="PSciComm website"><input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
+      <label>Name<input name="name" autocomplete="name" maxlength="120" required></label>
+      <label>Email<input type="email" name="email" autocomplete="email" maxlength="200" required></label>
+      <label class="all">What do you need?<select name="project_type"><option>Film or animation</option><option>Poster or graphical abstract</option><option>Slide deck</option><option>Plain-language summary</option><option>Something else</option></select></label>
+      <label class="all">Message<textarea name="message" rows="5" maxlength="5000" required></textarea></label>
+      <div class="h-captcha all" data-captcha="true" data-theme="dark"></div>
+      <button class="btn" type="submit">Send message</button><p class="said all" id="said" role="status" hidden></p>
+    </form>
+  </div>
+</section>
 </main>
-<footer><div class="wrap">
-  <span>&copy; Deoyin &amp; Company LLC</span>
-  <a href="https://deoyin.com/">deoyin.com</a>
-</div></footer>
+<footer><div class="wrap"><div class="row"><span>PSciComm Studio. Part of the <a href="https://deoyin.com">Deoyin &amp; Company</a> portfolio.</span><span>Educational films, not medical advice. Narration is synthetic.</span></div>
+<details><summary>Credits</summary><ul>
+<li>Protein structures: PDB 5YX2, Zhang et al., Nature 2018, doi:10.1038/nature25477. PDB 4LDO, Ring et al., Nature 2013, doi:10.1038/nature12572.</li>
+<li>Kidney films: facts from Anatomy and Physiology 2e, OpenStax, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, paraphrased.</li>
+<li>Piano: Salamander Grand Piano V3 by Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Drums: MuldjordKit by Lars Muldjord (drumgizmo.org), FreePats version, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+<li>Other samples: FreePats, VS Chamber Orchestra: Community Edition and Versilian Community Sample Library (CC0). Voice: Kokoro (Apache 2.0).</li>
+<li>Pictures: modelled in code. Rendered with Blender, three.js and the Lemo-Opuscar library by LemoLab.</li>
+</ul></details></div></footer>
+<dialog id="dlg" aria-labelledby="dt"><div class="box"><video id="dv" controls playsinline></video><div class="cap"><div><b id="dt"></b><span id="dn"></span></div><button class="btn line small" type="button" id="dx">Close</button></div></div></dialog>
+<script>
+// Links shared before the film list moved: /#deafness now lives at /films/#deafness.
+if (location.hash.length > 1 && !document.getElementById(decodeURIComponent(location.hash.slice(1)))) location.replace("films/" + location.hash);
+const all = q => [...document.querySelectorAll(q)], $ = id => document.getElementById(id), calm = matchMedia("(prefers-reduced-motion: reduce)");
+const hero = $("hero"), tall = matchMedia("(max-width: 700px)"), pick = () => { const n = tall.matches ? "hero-tall" : "hero"; hero.poster = `assets/${n}.jpg`; if (!calm.matches) { hero.src = `assets/${n}.mp4`; if (!$("dlg").open) hero.play().catch(() => {}); } };
+pick(); tall.addEventListener("change", pick);
+// Loops play only while they are on screen, and not at all if the visitor prefers less motion.
+const seen = new Set(), see = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { seen.add(v); if (calm.matches) return; if (!v.src && v.dataset.src) v.src = v.dataset.src; if (!$("dlg").open) v.play().catch(() => {}); } else { seen.delete(v); v.pause(); } }), { rootMargin: "80px" });
+[hero, ...all(".tile video")].forEach(v => see.observe(v));
+all("[data-film]").forEach(b => b.onclick = () => { const v = $("dv"); v.poster = b.dataset.poster; v.src = b.dataset.film; $("dt").textContent = b.dataset.title || b.closest("figure").querySelector("b").textContent; $("dn").textContent = b.dataset.note; seen.forEach(x => x.pause()); $("dlg").showModal(); v.play().catch(() => {}); });
+$("dx").onclick = () => $("dlg").close(); $("dlg").onclick = e => { if (e.target === $("dlg")) $("dlg").close(); };
+$("dlg").onclose = () => { const v = $("dv"); v.pause(); v.removeAttribute("src"); v.removeAttribute("poster"); v.load(); if (!calm.matches) seen.forEach(x => x.play().catch(() => {})); };
+all(".claims button").forEach(b => b.onclick = () => { all(".claims button").forEach(x => x.setAttribute("aria-pressed", x === b)); all(".src q").forEach(x => x.classList.toggle("on", x.id === b.dataset.q)); });
+// Contact form: Web3Forms passes the message on by email. Its spam check loads only when the form comes near.
+const cf = $("cform"), said = (t, bad) => { const s = $("said"); s.hidden = !t; s.textContent = t; s.classList.toggle("bad", !!bad); };
+new IntersectionObserver((es, o) => { if (!es.some(e => e.isIntersecting)) return; o.disconnect(); const s = document.createElement("script"); s.src = "https://web3forms.com/client/script.js"; s.async = true; document.body.append(s); }, { rootMargin: "500px" }).observe(cf);
+cf.onsubmit = async e => { e.preventDefault(); const b = cf.querySelector("button[type=submit]"), t = cf.querySelector("[name=h-captcha-response]"); if (t && !t.value) return said("Please tick the box that says you are human, then send.", true);
+  b.disabled = true; said("Sending your message."); try { const r = await (await fetch(cf.action, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(cf) })).json(); if (!r.success) throw 0; cf.reset(); said("Thank you. Your message has been sent."); } catch { said("Your message was not sent. Please try again, or email info@deoyin.com.", true); } if (window.hcaptcha) try { hcaptcha.reset(); } catch {} b.disabled = false; };
+// Only inside the studio on your own computer: the way back in.
+if (["localhost", "127.0.0.1"].includes(location.hostname)) fetch("/api/session", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(s => { if (!s) return; const a = $("enter"); a.hidden = false; if (!s.signedIn) { a.href = "/login"; a.textContent = "Log in"; } }).catch(() => {});
+</script>
 </body>
 </html>

@@ -1,4 +1,7 @@
-"""Build the PSciComm site (site/index.html) from uploads_log.csv and videos.json.
+"""Build the PSciComm film list (site/films/index.html) from uploads_log.csv and videos.json.
+
+The front page (site/index.html) is written by hand. Only its "More films" strip, between the
+"more-films" comments, is refreshed here, so a new upload shows up there too.
 
 Usage:
     python build_page.py
@@ -31,7 +34,9 @@ HERE = Path(__file__).resolve().parent
 LOG_FILE = HERE / "uploads_log.csv"
 META_FILE = HERE / "videos.json"
 SITE_DIR = HERE / "site"
-PAGE_FILE = SITE_DIR / "index.html"
+PAGE_FILE = SITE_DIR / "films" / "index.html"   # the full list: pscicomm.deoyin.com/films/
+FRONT_FILE = SITE_DIR / "index.html"             # the front page: only its "More films" strip is touched
+STRIP = re.compile(r"(<!-- more-films:start[^>]*-->).*?(<!-- more-films:end -->)", re.S)
 
 SITE_NAME = "PSciComm"
 DOMAIN = "pscicomm.deoyin.com"
@@ -152,6 +157,27 @@ def card(row: dict, info: dict) -> str:
     </article>"""
 
 
+def strip_item(row: dict, info: dict) -> str:
+    e = html.escape
+    title = info.get("title") or default_title(row["public_id"])
+    w, h = row.get("width") or "9", row.get("height") or "16"
+    return (f'    <li><a href="films/#{e(row["public_id"])}"><img src="{e(poster_url(row["url"]))}" alt="" loading="lazy" '
+            f'style="aspect-ratio:{e(w)}/{e(h)}"><b>{e(title)}</b><span>{duration(row["seconds"])}</span></a></li>')
+
+
+def update_front(rows: list[dict], meta: dict[str, dict]) -> None:
+    """Refresh the front page's "More films" strip and leave everything else on that page alone."""
+    if not FRONT_FILE.exists():
+        return
+    page = FRONT_FILE.read_text(encoding="utf-8")
+    items = "\n".join(strip_item(r, meta.get(r["public_id"], {})) for r in rows)
+    new, found = STRIP.subn(lambda m: f"{m.group(1)}\n{items}\n    {m.group(2)}", page)
+    if not found:
+        print(f"Note: {FRONT_FILE.name} has no more-films comments, so its strip was not updated")
+    elif new != page:
+        FRONT_FILE.write_text(new, encoding="utf-8")
+
+
 def build() -> Path:
     rows = latest_uploads()
     meta = load_meta(rows)
@@ -162,13 +188,14 @@ def build() -> Path:
     og_image = poster_url(rows[0]["url"]) if rows else f"https://{DOMAIN}/favicon.svg"
     e = html.escape
 
-    SITE_DIR.mkdir(exist_ok=True)
+    PAGE_FILE.parent.mkdir(parents=True, exist_ok=True)
     (SITE_DIR / "CNAME").write_text(DOMAIN + "\n")  # tells GitHub Pages which domain to serve
     (SITE_DIR / "favicon.svg").write_text(FAVICON, encoding="utf-8")
     PAGE_FILE.write_text(PAGE.format(
         name=SITE_NAME, domain=DOMAIN, tagline=e(TAGLINE), count=count,
         og_image=e(og_image), cards=cards,
     ), encoding="utf-8")
+    update_front(rows, meta)
     return PAGE_FILE
 
 
@@ -184,16 +211,16 @@ PAGE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{name} | Science explainers by Deoyin & Company</title>
+<title>All films | {name} | Science explainers by Deoyin & Company</title>
 <meta name="description" content="{tagline}">
-<link rel="canonical" href="https://{domain}/">
+<link rel="canonical" href="https://{domain}/films/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{name} | Science explainers by Deoyin & Company">
 <meta property="og:description" content="{tagline}">
-<meta property="og:url" content="https://{domain}/">
+<meta property="og:url" content="https://{domain}/films/">
 <meta property="og:image" content="{og_image}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="preconnect" href="https://res.cloudinary.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Urbanist:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -271,7 +298,8 @@ PAGE = """<!doctype html>
 </head>
 <body>
 <nav><div class="wrap">
-  <a class="logo" href="./">{name}</a>
+  <a class="logo" href="../">{name}</a>
+  <a class="nav-link" style="margin-left:auto;margin-right:1.75rem" href="../#contact">Contact</a>
   <a class="nav-link" href="https://deoyin.com/">Deoyin &amp; Company &#8599;</a>
 </div></nav>
 <header><div class="wrap">
