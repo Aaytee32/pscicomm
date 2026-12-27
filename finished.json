@@ -7,7 +7,7 @@
     "poster": "../assets/loop-ligand-gated-169.jpg",
     "time": "2:32",
     "tall": false,
-    "note": "AI-assisted. Claims and script reviewed by the author or domain-specific experts."
+    "note": "AI-assisted. Claims and script reviewed by domain-specific experts."
   },
   {
     "id": "drug-effect",
@@ -17,7 +17,7 @@
     "poster": "https://res.cloudinary.com/dlfs6onbf/image/upload/v1798194976/pscicomm-site/loop-drug-effect-f3c5019b.jpg",
     "time": "2:55",
     "tall": false,
-    "note": "AI-assisted. Claims and script reviewed by the author or domain-specific experts."
+    "note": "AI-assisted. Claims and script reviewed by domain-specific experts."
   },
   {
     "id": "receptor-superfamilies",
@@ -27,7 +27,7 @@
     "poster": "https://res.cloudinary.com/dlfs6onbf/image/upload/v1798363588/pscicomm-site/loop-superfamilies-7a96454e.jpg",
     "time": "2:39",
     "tall": true,
-    "note": "AI-assisted. Claims and script reviewed by the author or domain-specific experts."
+    "note": "AI-assisted. Claims and script reviewed by domain-specific experts."
   },
   {
     "id": "drug-tolerance",
@@ -37,6 +37,6 @@
     "poster": "../assets/loop-desensitization-45.jpg",
     "time": "3:37",
     "tall": true,
-    "note": "AI-assisted. Claims and script reviewed by the author or domain-specific experts."
+    "note": "AI-assisted. Claims and script reviewed by domain-specific experts."
   }
 ]
