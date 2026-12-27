@@ -33,12 +33,13 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 LOG_FILE = HERE / "uploads_log.csv"
 META_FILE = HERE / "videos.json"
+FINISHED_FILE = HERE / "finished.json"          # the finished studio films, shown first
 SITE_DIR = HERE / "site"
 PAGE_FILE = SITE_DIR / "films" / "index.html"   # the full list: pscicomm.deoyin.com/films/
 FRONT_FILE = SITE_DIR / "index.html"             # the front page: only its "More films" strip is touched
 STRIP = re.compile(r"(<!-- more-films:start[^>]*-->).*?(<!-- more-films:end -->)", re.S)
 
-SITE_NAME = "PSciComm"
+SITE_NAME = "PSciComm Studio"
 DOMAIN = "pscicomm.deoyin.com"
 TAGLINE = "Short visual explainers that make medicine, pharmacy and the life sciences clear, from the cell to the bedside."
 
@@ -101,60 +102,46 @@ def duration(seconds: str) -> str:
     return f"{s // 60}:{s % 60:02d}"
 
 
-# The gold subtitle line is shown in capitals, which would turn "pH" into "PH".
-# Terms whose case carries meaning are exempted from the capitals.
-KEEP_CASE = re.compile(r"\bpH\b")
-
-
-def keep_case(escaped: str) -> str:
-    return KEEP_CASE.sub(lambda m: f'<span class="keep-case">{m.group(0)}</span>', escaped)
+def tile(vid, title, poster, film, length, tall, note="") -> str:
+    """The clickable picture on a card. A tall film sits whole on a blurred copy of itself."""
+    e = html.escape
+    back = f'<img class="blur" src="{e(poster)}" alt="" loading="lazy">' if tall else ""
+    return (f'<button class="shot" type="button" data-film="{e(film)}" data-poster="{e(poster)}" data-note="{e(note)}" '
+            f'aria-label="Play {e(title)}, {length}">{back}<img class="still{"" if tall else " fill"}" src="{e(poster)}" alt="" loading="lazy">'
+            f'<span class="pill"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2v9.6L10.8 6z" fill="currentColor"/></svg>{length}</span></button>')
 
 
 def card(row: dict, info: dict) -> str:
-    index = row["episode"]
     e = html.escape
-    url = row["url"]
-    title = info.get("title") or default_title(row["public_id"])
-    desc = info.get("description", "").strip()
-    w, h = row.get("width") or "9", row.get("height") or "16"  # unknown size: assume a vertical short
-    length = duration(row["seconds"])
-    subtitle = info.get("subtitle", "").strip()
+    url, vid = row["url"], row["public_id"]
+    title = info.get("title") or default_title(vid)
+    tall = int(row.get("height") or 16) > int(row.get("width") or 9)
     paragraphs = [p for p in info.get("paragraphs", []) if p.strip()]
     points = [p for p in info.get("points", []) if p.strip()]
-    audience = info.get("audience", "").strip()
-    credits = [c for c in info.get("credits", []) if c.strip()]
-
-    extra = ""
-    if subtitle:
-        extra += f'\n        <p class="video-subtitle">{keep_case(e(subtitle))}</p>'
-    if desc:
-        extra += f'\n        <p class="video-desc">{e(desc)}</p>'
+    audience, credits = info.get("audience", "").strip(), [c for c in info.get("credits", []) if c.strip()]
+    out = tile(vid, title, poster_url(url), cloudinary_variant(url, "q_auto"), duration(row["seconds"]), tall)
+    out += f"<h3>{e(title)}</h3>"
+    if info.get("subtitle", "").strip():
+        out += f'<p class="under">{e(info["subtitle"].strip())}</p>'
+    if info.get("description", "").strip():
+        out += f'<p class="what">{e(info["description"].strip())}</p>'
     if paragraphs or points or audience:
-        details = "".join(f'<p class="video-para">{e(p)}</p>' for p in paragraphs)
-        items = "".join(f"<li>{e(p)}</li>" for p in points)
-        details += f"<ul>{items}</ul>" if items else ""
-        if audience:
-            details += f'<p class="video-audience">{e(audience)}</p>'
-        extra += f'\n        <details class="video-more"><summary>In this video</summary>{details}</details>'
+        inner = "".join(f"<p>{e(p)}</p>" for p in paragraphs)
+        inner += ("<ul>" + "".join(f"<li>{e(p)}</li>" for p in points) + "</ul>") if points else ""
+        inner += f"<p>{e(audience)}</p>" if audience else ""
+        out += f"<details><summary>In this film</summary>{inner}</details>"
     if credits:
-        extra += '\n        <div class="video-credits">' + "".join(f"<p>{e(c)}</p>" for c in credits) + "</div>"
+        out += "<details><summary>Sources and credits</summary>" + "".join(f"<p>{e(c)}</p>" for c in credits) + "</details>"
+    return f'    <article class="card" id="{e(vid)}">{out}</article>'
 
-    poster = e(poster_url(url))
-    # --ar is the video's own shape (used on phones); on desktop every frame is square.
-    # --poster fills the space around the video with a blurred copy of its thumbnail.
-    frame_style = f"--ar: {e(w)} / {e(h)}; --poster: url('{poster}')"
 
-    return f"""    <article class="video-card" id="{e(row["public_id"])}">
-      <div class="video-frame" style="{frame_style}">
-        <video controls preload="none" playsinline poster="{poster}" aria-label="{e(title)}">
-          <source src="{e(cloudinary_variant(url, "q_auto"))}" type="video/mp4">
-        </video>
-      </div>
-      <div class="video-body">
-        <div class="video-meta"><span>{index:02d}</span><span>{length}</span></div>
-        <h2 class="video-title">{e(title)}</h2>{extra}
-      </div>
-    </article>"""
+def finished_cards() -> str:
+    """The finished studio films, from finished.json."""
+    e = html.escape
+    return "\n".join(f'    <article class="card" id="{e(f["id"])}">'
+                     + tile(f["id"], f["title"], f["poster"], f["url"], f["time"], f["tall"], f["note"])
+                     + f'<h3>{e(f["title"])}</h3><p class="what">{e(f["description"])}</p></article>'
+                     for f in json.loads(FINISHED_FILE.read_text(encoding="utf-8")))
 
 
 def strip_item(row: dict, info: dict) -> str:
@@ -184,7 +171,6 @@ def build() -> Path:
     cards = "\n".join(card(r, meta.get(r["public_id"], {})) for r in rows)
     if not cards:
         cards = '    <p class="empty">New videos coming soon.</p>'
-    count = f'{len(rows)} video{"" if len(rows) == 1 else "s"}'
     og_image = poster_url(rows[0]["url"]) if rows else f"https://{DOMAIN}/favicon.svg"
     e = html.escape
 
@@ -192,7 +178,7 @@ def build() -> Path:
     (SITE_DIR / "CNAME").write_text(DOMAIN + "\n")  # tells GitHub Pages which domain to serve
     (SITE_DIR / "favicon.svg").write_text(FAVICON, encoding="utf-8")
     PAGE_FILE.write_text(PAGE.format(
-        name=SITE_NAME, domain=DOMAIN, tagline=e(TAGLINE), count=count,
+        name=SITE_NAME, domain=DOMAIN, tagline=e(TAGLINE), finished=finished_cards(),
         og_image=e(og_image), cards=cards,
     ), encoding="utf-8")
     update_front(rows, meta)
@@ -205,118 +191,47 @@ FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
 </svg>
 """
 
-# Styled to match deoyin.com: same palette, fonts and grid background.
+# Same look as the front page: both use site/style.css and site/page.js.
 PAGE = """<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>All films | {name} | Science explainers by Deoyin & Company</title>
+<title>All films | {name}</title>
 <meta name="description" content="{tagline}">
 <link rel="canonical" href="https://{domain}/films/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="{name} | Science explainers by Deoyin & Company">
+<meta property="og:title" content="All films | {name}">
 <meta property="og:description" content="{tagline}">
 <meta property="og:url" content="https://{domain}/films/">
 <meta property="og:image" content="{og_image}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#090c10">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="preconnect" href="https://res.cloudinary.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Urbanist:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after {{ box-sizing: border-box; margin: 0; padding: 0; }}
-  :root {{
-    --bg: #090c10; --bg2: #0e1218; --bg3: #141920; --border: rgba(255,255,255,0.07);
-    --gold: #c9a84c; --gold-glow: rgba(201,168,76,0.08);
-    --text: #e8eaf0; --text-muted: #6b7280; --text-mid: #9ca3af;
-    --mono: 'Space Mono', monospace; --display: 'Urbanist', system-ui, sans-serif;
-    color-scheme: dark;
-  }}
-  @media (prefers-color-scheme: light) {{
-    :root {{
-      --bg: #f7f5f0; --bg2: #ffffff; --bg3: #f0ede4; --border: rgba(9,12,16,0.09);
-      --gold: #a8842f; --gold-glow: rgba(168,132,47,0.08);
-      --text: #14171c; --text-muted: #8b8578; --text-mid: #52504a;
-      color-scheme: light;
-    }}
-  }}
-  body {{ background: var(--bg); color: var(--text); font-family: var(--display); min-height: 100vh; }}
-  body::before {{
-    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-    background-image: linear-gradient(var(--gold-glow) 1px, transparent 1px), linear-gradient(90deg, var(--gold-glow) 1px, transparent 1px);
-    background-size: 48px 48px;
-  }}
-  .wrap {{ position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 2rem; }}
-  nav {{ border-bottom: 1px solid var(--border); padding: 1.1rem 0; }}
-  nav .wrap {{ display: flex; justify-content: space-between; align-items: center; gap: 1rem; }}
-  .logo, .nav-link {{ font-family: var(--mono); text-transform: uppercase; text-decoration: none; }}
-  .logo {{ font-size: 13px; letter-spacing: 0.12em; color: var(--gold); }}
-  .nav-link {{ font-size: 11px; letter-spacing: 0.08em; color: var(--text-muted); }}
-  .nav-link:hover {{ color: var(--gold); }}
-  header {{ padding: 4.5rem 0 3rem; }}
-  .eyebrow {{ font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase;
-              margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; }}
-  .eyebrow::before {{ content: ''; width: 32px; height: 1px; background: var(--gold); }}
-  h1 {{ font-size: clamp(2.6rem, 7vw, 4.2rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; margin-bottom: 1.25rem; }}
-  .sub {{ font-size: 1.05rem; color: var(--text-mid); max-width: 560px; line-height: 1.75; font-weight: 300; }}
-  .label {{ font-family: var(--mono); font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-muted);
-            margin-bottom: 1.5rem; display: flex; align-items: center; gap: 12px; }}
-  .label::after {{ content: ''; flex: 1; height: 1px; background: var(--border); }}
-  /* Uniform grid: equal columns, and cards in a row stretch to the same height. */
-  .videos {{ display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); padding-bottom: 5rem; }}
-  .video-card {{ display: flex; flex-direction: column; background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }}
-  .video-frame {{ position: relative; overflow: hidden; background: #000; aspect-ratio: var(--ar, 9 / 16); }}
-  .video-frame::before {{ content: ''; position: absolute; inset: -24px; background: var(--poster) center / cover no-repeat;
-                         filter: blur(22px) brightness(0.45); }}
-  .video-frame video {{ position: relative; display: block; width: 100%; height: 100%; object-fit: contain; background: transparent; }}
-  @media (min-width: 640px) {{ .video-frame {{ aspect-ratio: 1 / 1; }} }}  /* same square frame for every video on desktop */
-  .video-body {{ flex: 1; padding: 1.1rem 1.25rem 1.35rem; }}
-  .video-meta {{ display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em;
-                 color: var(--text-muted); margin-bottom: 0.6rem; font-variant-numeric: tabular-nums; }}
-  .video-title {{ font-size: 1.15rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }}
-  .video-subtitle {{ margin-top: 0.3rem; font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }}
-  .keep-case {{ text-transform: none; }}
-  .video-desc {{ margin-top: 0.6rem; font-size: 0.85rem; line-height: 1.6; color: var(--text-mid); font-weight: 300; }}
-  .video-more {{ margin-top: 0.9rem; border-top: 1px solid var(--border); padding-top: 0.75rem; font-size: 0.8rem; line-height: 1.55; color: var(--text-mid); font-weight: 300; }}
-  .video-more summary {{ cursor: pointer; font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); list-style: none; }}
-  .video-more summary::-webkit-details-marker {{ display: none; }}
-  .video-more summary::before {{ content: '+ '; color: var(--gold); }}
-  .video-more[open] summary::before {{ content: '\\2212  '; }}
-  .video-more summary:hover {{ color: var(--gold); }}
-  .video-more ul {{ margin: 0.6rem 0 0 1rem; display: grid; gap: 0.35rem; }}
-  .video-para {{ margin-top: 0.6rem; }}
-  .video-audience {{ margin-top: 0.6rem; font-style: italic; }}
-  .video-credits {{ margin-top: 0.9rem; font-size: 0.7rem; line-height: 1.5; color: var(--text-muted); display: grid; gap: 0.25rem; }}
-  .empty {{ color: var(--text-muted); }}
-  footer {{ border-top: 1px solid var(--border); padding: 1.5rem 0; font-family: var(--mono); font-size: 10px;
-            letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }}
-  footer .wrap {{ display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }}
-  footer a {{ color: inherit; text-decoration: none; }}
-  footer a:hover {{ color: var(--gold); }}
-  @media (max-width: 600px) {{ .wrap {{ padding: 0 1.25rem; }} header {{ padding: 3rem 0 2rem; }} }}
-</style>
+<link rel="preconnect" href="https://res.cloudinary.com"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@600;700;800&family=Inter:wght@400..700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
 </head>
-<body>
-<nav><div class="wrap">
-  <a class="logo" href="../">{name}</a>
-  <a class="nav-link" style="margin-left:auto;margin-right:1.75rem" href="../#contact">Contact</a>
-  <a class="nav-link" href="https://deoyin.com/">Deoyin &amp; Company &#8599;</a>
-</div></nav>
-<header><div class="wrap">
-  <div class="eyebrow">Science communication</div>
-  <h1>{name}</h1>
-  <p class="sub">{tagline}</p>
-</div></header>
+<body class="list">
+<a class="skip" href="#h-all">Skip to the films</a>
+<div class="wrap bar"><a class="brand" href="../"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M5 4v25h25" fill="none" stroke="rgb(255 255 255/.62)" stroke-width="2.2" stroke-linecap="square"/><path d="M8 25.5C16 25.5 14.5 9 29 9" fill="none" stroke="#c9a84c" stroke-width="2.8" stroke-linecap="round"/><circle cx="16.2" cy="17.4" r="2.6" fill="#ffffff"/></svg><span>PSciComm Studio</span></a><nav aria-label="Site"><a class="keep" href="./" aria-current="page">Films</a><a href="../#trace">Sources</a><a href="../#process">Process</a><a href="../#about">About</a><a class="keep" href="../#contact">Contact</a></nav></div>
 <main class="wrap">
-  <div class="label">{count}</div>
-  <section class="videos">
+<div class="lhead"><h1 id="h-all">All films</h1><p class="lede">{tagline}</p></div>
+<section aria-labelledby="h-fin"><h2 id="h-fin">Finished films</h2>
+  <p class="sub">AI-assisted. Claims and script reviewed by the author or domain-specific experts.</p>
+  <div class="cards two">
+{finished}
+  </div>
+</section>
+<section class="s" aria-labelledby="h-sh"><h2 id="h-sh">Short explainers</h2>
+  <div class="cards">
 {cards}
-  </section>
+  </div>
+</section>
 </main>
-<footer><div class="wrap">
-  <span>&copy; Deoyin &amp; Company LLC</span>
-  <a href="https://deoyin.com/">deoyin.com</a>
-</div></footer>
+<footer><div class="wrap"><div class="row"><span>PSciComm Studio. Part of the <a href="https://deoyin.com">Deoyin &amp; Company</a> portfolio.</span><span>Educational films, not medical advice.</span></div></div></footer>
+<dialog id="dlg" aria-labelledby="dt"><div class="box"><video id="dv" controls playsinline></video><div class="cap"><div><b id="dt"></b><span id="dn"></span></div><div class="two"><button class="btn line small" type="button" id="dl">Copy link</button><button class="btn line small" type="button" id="dx">Close</button></div></div></div></dialog>
+<script src="../page.js"></script>
 </body>
 </html>
 """

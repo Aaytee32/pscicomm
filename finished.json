@@ -1,0 +1,42 @@
+[
+  {
+    "id": "ligand-gated",
+    "title": "Ligand-gated ion channels",
+    "description": "How a chemical messenger opens a gate and starts an electrical signal.",
+    "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798364728/pscicomm-site/film-ligand-gated-3d67d795.mp4",
+    "poster": "../assets/loop-ligand-gated-169.jpg",
+    "time": "2:32",
+    "tall": false,
+    "note": "AI-assisted. Claims and script reviewed by the author or domain-specific experts."
+  },
+  {
+    "id": "drug-effect",
+    "title": "The nature of drug effect",
+    "description": "From the first receptor signal to lasting changes in cells and tissue.",
+    "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798194984/pscicomm-site/film-drug-effect-f4c20bdd.mp4",
+    "poster": "https://res.cloudinary.com/dlfs6onbf/image/upload/v1798194976/pscicomm-site/loop-drug-effect-f3c5019b.jpg",
+    "time": "2:55",
+    "tall": false,
+    "note": "AI-assisted. Claims and script reviewed by the author or domain-specific experts."
+  },
+  {
+    "id": "receptor-superfamilies",
+    "title": "The four receptor superfamilies",
+    "description": "Why some signals take milliseconds and others take hours.",
+    "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798363591/pscicomm-site/film-superfamilies-8484751c.mp4",
+    "poster": "https://res.cloudinary.com/dlfs6onbf/image/upload/v1798363588/pscicomm-site/loop-superfamilies-7a96454e.jpg",
+    "time": "2:39",
+    "tall": true,
+    "note": "AI-assisted. Claims and script reviewed by the author or domain-specific experts."
+  },
+  {
+    "id": "drug-tolerance",
+    "title": "Desensitization and drug tolerance",
+    "description": "Why the same drug can do less over time.",
+    "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798194983/pscicomm-site/film-desensitization-f151684d.mp4",
+    "poster": "../assets/loop-desensitization-45.jpg",
+    "time": "3:37",
+    "tall": true,
+    "note": "AI-assisted. Claims and script reviewed by the author or domain-specific experts."
+  }
+]
