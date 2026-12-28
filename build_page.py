@@ -135,12 +135,24 @@ def card(row: dict, info: dict) -> str:
     return f'    <article class="card" id="{e(vid)}">{out}</article>'
 
 
+def versions(f: dict) -> str:
+    """The same topic in other styles or shapes, listed on one card. Empty when there is only one film."""
+    if not f.get("versions"):
+        return ""
+    e = html.escape
+    items = [{"id": f["id"], "style": f["style"], "url": f["url"], "time": f["time"], "tall": f["tall"], "poster": f["poster"]}, *f["versions"]]
+    links = "".join(f'<button type="button" data-film="{e(v["url"])}" data-poster="{e(v.get("poster", ""))}" data-note="{e(f["note"])}" data-key="{e(v["id"])}" '
+                    f'aria-label="Play {e(f["title"])}, {e(v["style"])}, {"vertical" if v["tall"] else "landscape"}, {v["time"]}">'
+                    f'{e(v["style"])}, {"vertical" if v["tall"] else "landscape"}</button>' for v in items)
+    return f'<div class="vers"><b>{len(items)} versions</b>{links}</div>'
+
+
 def finished_cards() -> str:
     """The finished studio films, from finished.json."""
     e = html.escape
     return "\n".join(f'    <article class="card" id="{e(f["id"])}">'
                      + tile(f["id"], f["title"], f["poster"], f["url"], f["time"], f["tall"], f["note"])
-                     + f'<h3>{e(f["title"])}</h3><p class="what">{e(f["description"])}</p>'
+                     + f'<h3>{e(f["title"])}</h3><p class="what">{e(f["description"])}</p>' + versions(f)
                      + ('<details><summary>Sources and credits</summary>' + "".join(f"<p>{e(c)}</p>" for c in f["credits"]) + "</details>" if f.get("credits") else "")
                      + "</article>"
                      for f in json.loads(FINISHED_FILE.read_text(encoding="utf-8")))
@@ -232,7 +244,7 @@ PAGE = """<!doctype html>
 </section>
 </main>
 <footer><div class="wrap"><div class="row"><span>PSciComm Studio. Part of the <a href="https://deoyin.com">Deoyin &amp; Company</a> portfolio.</span><span>Educational films, not medical advice.</span></div></div></footer>
-<dialog id="dlg" aria-labelledby="dt"><div class="box"><video id="dv" controls playsinline></video><div class="cap"><div><b id="dt"></b><span id="dn"></span></div><div class="two"><button class="btn line small" type="button" id="dl">Copy link</button><button class="btn line small" type="button" id="dx">Close</button></div></div></div></dialog>
+<dialog id="dlg" aria-labelledby="dt"><div class="box"><video id="dv" controls playsinline></video><div class="cap"><div><b id="dt"></b><span id="dn"></span><div class="vers" id="dw" hidden></div></div><div class="two"><button class="btn line small" type="button" id="dl">Copy link</button><button class="btn line small" type="button" id="dx">Close</button></div></div></div></dialog>
 <script src="../page.js"></script>
 </body>
 </html>
