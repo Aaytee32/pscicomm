@@ -170,6 +170,16 @@
     "note": "Claims and script reviewed by domain-specific experts."
   },
   {
+    "id": "allosteric-modulation",
+    "title": "Allosteric modulation and bitopic agonists",
+    "description": "How a drug at a second site on a receptor can turn the response up or down, and how one molecule can use both sites.",
+    "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798496371/pscicomm-site/film-allosteric-modulation-2c16f4d0.mp4",
+    "poster": "https://res.cloudinary.com/dlfs6onbf/image/upload/v1798496366/pscicomm-site/poster-allosteric-modulation-dcfaad0d.jpg",
+    "time": "2:12",
+    "tall": true,
+    "note": "Claims and script reviewed by domain-specific experts."
+  },
+  {
     "id": "therapeutic-window",
     "title": "PK, PD and the therapeutic window",
     "description": "What the body does to a drug, what the drug does to the body, and the range between too little and too much.",
