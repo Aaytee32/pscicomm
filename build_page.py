@@ -140,7 +140,9 @@ def finished_cards() -> str:
     e = html.escape
     return "\n".join(f'    <article class="card" id="{e(f["id"])}">'
                      + tile(f["id"], f["title"], f["poster"], f["url"], f["time"], f["tall"], f["note"])
-                     + f'<h3>{e(f["title"])}</h3><p class="what">{e(f["description"])}</p></article>'
+                     + f'<h3>{e(f["title"])}</h3><p class="what">{e(f["description"])}</p>'
+                     + ('<details><summary>Sources and credits</summary>' + "".join(f"<p>{e(c)}</p>" for c in f["credits"]) + "</details>" if f.get("credits") else "")
+                     + "</article>"
                      for f in json.loads(FINISHED_FILE.read_text(encoding="utf-8")))
 
 
