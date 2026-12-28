@@ -218,7 +218,7 @@ PAGE = """<!doctype html>
 <main class="wrap">
 <div class="lhead"><h1 id="h-all">All films</h1><p class="lede">{tagline}</p></div>
 <section aria-labelledby="h-fin"><h2 id="h-fin">Finished films</h2>
-  <p class="sub">AI-assisted. Claims and script reviewed by domain-specific experts.</p>
+  <p class="sub">Claims and script reviewed by domain-specific experts.</p>
   <div class="cards two">
 {finished}
   </div>
