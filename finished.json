@@ -8,12 +8,12 @@
     "time": "2:32",
     "tall": false,
     "note": "Claims and script reviewed by domain-specific experts.",
-    "style": "Molecule Cinema",
+    "look": "3D animation",
     "versions": [
       {
-        "id": "ligand-gated-textbook-plate",
-        "style": "Textbook Plate",
-        "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798497046/pscicomm-site/film-ligand-gated-textbook-plate-c7c4dac5.mp4",
+        "id": "ligand-gated-v2",
+        "look": "Illustrated",
+        "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798497607/pscicomm-site/film-ligand-gated-v2-c7c4dac5.mp4",
         "time": "2:34",
         "tall": true
       }
@@ -28,19 +28,19 @@
     "time": "2:55",
     "tall": false,
     "note": "Claims and script reviewed by domain-specific experts.",
-    "style": "Flat Bio Shorts",
+    "look": "Motion graphics",
     "versions": [
       {
-        "id": "drug-effect-clinician-page",
-        "style": "Clinician Page",
-        "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798497054/pscicomm-site/film-drug-effect-clinician-page-9399b6f7.mp4",
+        "id": "drug-effect-v2",
+        "look": "Annotated figures",
+        "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798497605/pscicomm-site/film-drug-effect-v2-9399b6f7.mp4",
         "time": "2:53",
         "tall": false
       },
       {
-        "id": "drug-effect-textbook-plate",
-        "style": "Textbook Plate",
-        "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798497007/pscicomm-site/film-drug-effect-textbook-plate-b0778b3a.mp4",
+        "id": "drug-effect-v3",
+        "look": "Illustrated",
+        "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798497607/pscicomm-site/film-drug-effect-v3-b0778b3a.mp4",
         "time": "2:45",
         "tall": true
       }
@@ -55,12 +55,12 @@
     "time": "2:39",
     "tall": true,
     "note": "Claims and script reviewed by domain-specific experts.",
-    "style": "Textbook Plate",
+    "look": "Illustrated",
     "versions": [
       {
-        "id": "receptor-superfamilies-clinician-page",
-        "style": "Clinician Page",
-        "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798497092/pscicomm-site/film-receptor-superfamilies-clinician-page-d43bd954.mp4",
+        "id": "receptor-superfamilies-v2",
+        "look": "Annotated figures",
+        "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798497609/pscicomm-site/film-receptor-superfamilies-v2-d43bd954.mp4",
         "time": "2:49",
         "tall": false
       }
@@ -105,12 +105,12 @@
     "time": "3:00",
     "tall": false,
     "note": "Claims and script reviewed by domain-specific experts.",
-    "style": "Pathway in depth",
+    "look": "3D animation",
     "versions": [
       {
-        "id": "camp-signaling-textbook-plate",
-        "style": "Textbook Plate",
-        "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798497047/pscicomm-site/film-camp-signaling-textbook-plate-79c96de9.mp4",
+        "id": "camp-signaling-v2",
+        "look": "Illustrated",
+        "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798497606/pscicomm-site/film-camp-signaling-v2-79c96de9.mp4",
         "time": "2:56",
         "tall": false
       }
@@ -135,12 +135,12 @@
     "time": "2:46",
     "tall": false,
     "note": "Claims and script reviewed by domain-specific experts.",
-    "style": "Clinician Page",
+    "look": "Annotated figures",
     "versions": [
       {
-        "id": "receptor-diversity-textbook-plate",
-        "style": "Textbook Plate",
-        "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798497081/pscicomm-site/film-receptor-diversity-textbook-plate-92b64eb5.mp4",
+        "id": "receptor-diversity-v2",
+        "look": "Illustrated",
+        "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798497610/pscicomm-site/film-receptor-diversity-v2-92b64eb5.mp4",
         "time": "2:37",
         "tall": true
       }
@@ -155,12 +155,12 @@
     "time": "2:37",
     "tall": false,
     "note": "Claims and script reviewed by domain-specific experts.",
-    "style": "Clinician Page",
+    "look": "Annotated figures",
     "versions": [
       {
-        "id": "drug-action-targets-textbook-plate",
-        "style": "Textbook Plate",
-        "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798497007/pscicomm-site/film-drug-action-targets-textbook-plate-b7047e14.mp4",
+        "id": "drug-action-targets-v2",
+        "look": "Illustrated",
+        "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798497605/pscicomm-site/film-drug-action-targets-v2-b7047e14.mp4",
         "time": "2:30",
         "tall": true
       }
@@ -175,12 +175,12 @@
     "time": "2:10",
     "tall": true,
     "note": "Claims and script reviewed by domain-specific experts.",
-    "style": "Flat Bio Cream",
+    "look": "Motion graphics",
     "versions": [
       {
-        "id": "drug-receptor-interactions-textbook-plate",
-        "style": "Textbook Plate",
-        "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798497034/pscicomm-site/film-drug-receptor-interactions-textbook-plate-a86a064e.mp4",
+        "id": "drug-receptor-interactions-v2",
+        "look": "Illustrated",
+        "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798497605/pscicomm-site/film-drug-receptor-interactions-v2-a86a064e.mp4",
         "time": "2:10",
         "tall": true
       }
@@ -205,12 +205,12 @@
     "time": "2:32",
     "tall": true,
     "note": "Claims and script reviewed by domain-specific experts.",
-    "style": "Pathway & Evidence",
+    "look": "Diagram",
     "versions": [
       {
-        "id": "partial-agonists-textbook-plate",
-        "style": "Textbook Plate",
-        "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798497054/pscicomm-site/film-partial-agonists-textbook-plate-049ae191.mp4",
+        "id": "partial-agonists-v2",
+        "look": "Illustrated",
+        "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798497608/pscicomm-site/film-partial-agonists-v2-049ae191.mp4",
         "time": "2:31",
         "tall": true
       }
@@ -225,19 +225,19 @@
     "time": "2:14",
     "tall": false,
     "note": "Claims and script reviewed by domain-specific experts.",
-    "style": "Pathway & Evidence",
+    "look": "Diagram",
     "versions": [
       {
-        "id": "inverse-agonism-pathway-evidence-vertical",
-        "style": "Pathway & Evidence",
-        "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798497053/pscicomm-site/film-inverse-agonism-pathway-evidence-vertical-025b4f81.mp4",
+        "id": "inverse-agonism-v2",
+        "look": "Diagram",
+        "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798497607/pscicomm-site/film-inverse-agonism-v2-025b4f81.mp4",
         "time": "2:14",
         "tall": true
       },
       {
-        "id": "inverse-agonism-clinician-page",
-        "style": "Clinician Page",
-        "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798497057/pscicomm-site/film-inverse-agonism-clinician-page-13fc829a.mp4",
+        "id": "inverse-agonism-v3",
+        "look": "Annotated figures",
+        "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798497609/pscicomm-site/film-inverse-agonism-v3-13fc829a.mp4",
         "time": "2:14",
         "tall": false
       }
@@ -252,12 +252,12 @@
     "time": "2:02",
     "tall": false,
     "note": "Claims and script reviewed by domain-specific experts.",
-    "style": "Flat Bio Shorts",
+    "look": "Motion graphics",
     "versions": [
       {
-        "id": "two-state-receptor-textbook-plate",
-        "style": "Textbook Plate",
-        "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798497086/pscicomm-site/film-two-state-receptor-textbook-plate-a51274e3.mp4",
+        "id": "two-state-receptor-v2",
+        "look": "Illustrated",
+        "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798497611/pscicomm-site/film-two-state-receptor-v2-a51274e3.mp4",
         "time": "2:05",
         "tall": true
       }
@@ -312,12 +312,12 @@
     "time": "7:41",
     "tall": false,
     "note": "Claims and script reviewed by domain-specific experts.",
-    "style": "Flat Bio Shorts",
+    "look": "Motion graphics",
     "versions": [
       {
-        "id": "therapeutic-window-full-clinician-page",
-        "style": "Clinician Page",
-        "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798497087/pscicomm-site/film-therapeutic-window-full-clinician-page-2673b21a.mp4",
+        "id": "therapeutic-window-full-v2",
+        "look": "Annotated figures",
+        "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798497609/pscicomm-site/film-therapeutic-window-full-v2-2673b21a.mp4",
         "time": "7:41",
         "tall": false
       }

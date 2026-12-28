@@ -136,14 +136,14 @@ def card(row: dict, info: dict) -> str:
 
 
 def versions(f: dict) -> str:
-    """The same topic in other styles or shapes, listed on one card. Empty when there is only one film."""
+    """The same topic in other looks or shapes, listed on one card. Empty when there is only one film."""
     if not f.get("versions"):
         return ""
     e = html.escape
-    items = [{"id": f["id"], "style": f["style"], "url": f["url"], "time": f["time"], "tall": f["tall"], "poster": f["poster"]}, *f["versions"]]
+    items = [{"id": f["id"], "look": f["look"], "url": f["url"], "time": f["time"], "tall": f["tall"], "poster": f["poster"]}, *f["versions"]]
     links = "".join(f'<button type="button" data-film="{e(v["url"])}" data-poster="{e(v.get("poster", ""))}" data-note="{e(f["note"])}" data-key="{e(v["id"])}" '
-                    f'aria-label="Play {e(f["title"])}, {e(v["style"])}, {"vertical" if v["tall"] else "landscape"}, {v["time"]}">'
-                    f'{e(v["style"])}, {"vertical" if v["tall"] else "landscape"}</button>' for v in items)
+                    f'aria-label="Play {e(f["title"])}, {e(v["look"])}, {"vertical" if v["tall"] else "landscape"}, {v["time"]}">'
+                    f'{e(v["look"])}, {"vertical" if v["tall"] else "landscape"}</button>' for v in items)
     return f'<div class="vers"><b>{len(items)} versions</b>{links}</div>'
 
 
