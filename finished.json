@@ -334,6 +334,16 @@
     "note": "Claims and script reviewed by a neuropharmacologist. Simplified, with schematic curves and no doses. Not a guide to using any drug named in it."
   },
   {
+    "id": "heart-attack",
+    "title": "How a heart attack starts",
+    "description": "How a break in a plaque can set off a clot that blocks a heart artery, the warning signs, and why to call for help right away.",
+    "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798624099/pscicomm-site/film-heart-attack-e5c2f64e.mp4",
+    "poster": "https://res.cloudinary.com/dlfs6onbf/image/upload/v1798624097/pscicomm-site/poster-heart-attack-04b3dd91.jpg",
+    "time": "0:57",
+    "tall": false,
+    "note": "Claims and script reviewed by a neuropharmacologist. Simplified and not to scale, with time shortened. If you think someone may be having a heart attack, call 911 or your local emergency number right away."
+  },
+  {
     "id": "stent",
     "title": "How a stent opens a narrowed heart artery",
     "description": "The procedure step by step, some of its risks, and what a stent does not do.",
