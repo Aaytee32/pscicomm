@@ -324,6 +324,16 @@
     ]
   },
   {
+    "id": "stent",
+    "title": "How a stent opens a narrowed heart artery",
+    "description": "The procedure step by step, some of its risks, and what a stent does not do.",
+    "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798617805/pscicomm-site/film-stent-42cb2eeb.mp4",
+    "poster": "https://res.cloudinary.com/dlfs6onbf/image/upload/v1798617804/pscicomm-site/film-stent-386d08c4.jpg",
+    "time": "0:56",
+    "tall": false,
+    "note": "Claims and script reviewed by a neuropharmacologist. Simplified and not to scale."
+  },
+  {
     "id": "creatine-sleep",
     "title": "One dose of creatine during a sleepless night",
     "description": "A small study of 29 healthy adults found a weak effect: better logic scores after one dose, but no relief from tiredness.",
