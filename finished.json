@@ -331,7 +331,17 @@
     "poster": "https://res.cloudinary.com/dlfs6onbf/image/upload/v1798621483/pscicomm-site/poster-delayed-effects-869db382.jpg",
     "time": "2:30",
     "tall": false,
-    "note": "Claims and script reviewed by a neuropharmacologist. Simplified, with schematic curves and no doses. Not a guide to using any drug named in it."
+    "note": "Claims and script reviewed by a neuropharmacologist. Simplified, with schematic curves and no doses. Not a guide to using any drug named in it.",
+    "look": "Illustrated",
+    "versions": [
+      {
+        "id": "delayed-effects-v2",
+        "look": "Motion graphics",
+        "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798669438/pscicomm-site/film-delayed-effects-v2-94e38845.mp4",
+        "time": "2:25",
+        "tall": true
+      }
+    ]
   },
   {
     "id": "heart-attack",
