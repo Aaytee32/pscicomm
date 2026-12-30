@@ -324,6 +324,16 @@
     ]
   },
   {
+    "id": "delayed-effects",
+    "title": "Delayed and concentration-dependent drug effects",
+    "description": "Why a drug's effect can peak hours or days after its plasma concentration does, and how a very high concentration can change the type of effect.",
+    "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798621485/pscicomm-site/film-delayed-effects-63d339c0.mp4",
+    "poster": "https://res.cloudinary.com/dlfs6onbf/image/upload/v1798621483/pscicomm-site/poster-delayed-effects-869db382.jpg",
+    "time": "2:30",
+    "tall": false,
+    "note": "Claims and script reviewed by a neuropharmacologist. Simplified, with schematic curves and no doses. Not a guide to using any drug named in it."
+  },
+  {
     "id": "stent",
     "title": "How a stent opens a narrowed heart artery",
     "description": "The procedure step by step, some of its risks, and what a stent does not do.",
