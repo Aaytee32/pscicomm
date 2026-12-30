@@ -5,6 +5,8 @@ const HERO = { wide: { jpg: "https://res.cloudinary.com/dlfs6onbf/image/upload/v
 // Pictures and films come from Cloudinary. If one cannot load, the copy in assets/ takes over.
 const spare = u => { const m = /\/pscicomm-site\/([a-z0-9-]+)-[0-9a-f]{8}\.(jpg|mp4)$/.exec(u || ""); return m && `assets/${m[1]}.${m[2]}`; };
 document.addEventListener("error", e => { const t = e.target, s = (t.tagName === "IMG" || t.tagName === "VIDEO") && spare(t.src); if (!s) return; if (t.tagName === "VIDEO" && spare(t.poster)) t.poster = spare(t.poster); t.src = s; if (t.tagName === "VIDEO" && (t.id === "dv" || seen.has(t))) t.play().catch(() => {}); }, true);
+// No download button in the player (controlslist in the page) and no "Save video as" on a right click.
+document.addEventListener("contextmenu", e => { if (e.target.closest("video, [data-film]")) e.preventDefault(); });
 const hero = $("hero"), tall = matchMedia("(max-width: 700px)"), pick = () => { const n = HERO[tall.matches ? "tall" : "wide"]; hero.poster = n.jpg; if (!calm.matches) { hero.src = n.mp4; if (!$("dlg").open) hero.play().catch(() => {}); } };
 if (hero) { pick(); tall.addEventListener("change", pick); }
 // Loops play only while they are on screen, and not at all if the visitor prefers less motion.
