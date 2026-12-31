@@ -364,6 +364,16 @@
     "note": "Claims and script reviewed by a neuropharmacologist. Simplified and not to scale."
   },
   {
+    "id": "stroke",
+    "title": "How a clot causes a stroke",
+    "description": "How a clot can travel to a brain artery and block it, the BE FAST signs to remember, and why to call for help right away.",
+    "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798689851/pscicomm-site/film-stroke-86085498.mp4",
+    "poster": "https://res.cloudinary.com/dlfs6onbf/image/upload/v1798689848/pscicomm-site/poster-stroke-6516be38.jpg",
+    "time": "0:59",
+    "tall": false,
+    "note": "Claims and script reviewed by a neuropharmacologist. Simplified and not to scale, with time shortened. If you think someone may be having a stroke, call 911 or your local emergency number right away."
+  },
+  {
     "id": "creatine-sleep",
     "title": "One dose of creatine during a sleepless night",
     "description": "A small study of 29 healthy adults found a weak effect: better logic scores after one dose, but no relief from tiredness.",
