@@ -364,6 +364,16 @@
     "note": "Claims and script reviewed by a neuropharmacologist. Simplified and not to scale."
   },
   {
+    "id": "afib",
+    "title": "How atrial fibrillation makes a clot",
+    "description": "How AFib can let blood linger in a small pouch of the heart and form a clot, the benefit and bleeding risk of blood thinners, and the signs of a stroke.",
+    "url": "https://res.cloudinary.com/dlfs6onbf/video/upload/v1798764518/pscicomm-site/film-afib-6b19b73e.mp4",
+    "poster": "https://res.cloudinary.com/dlfs6onbf/image/upload/v1798764517/pscicomm-site/poster-afib-ff30ba2d.jpg",
+    "time": "1:12",
+    "tall": false,
+    "note": "Claims and script reviewed by a neuropharmacologist. Simplified and not to scale, with movement slowed and time shortened. If you think someone may be having a stroke, call 911 or your local emergency number right away."
+  },
+  {
     "id": "stroke",
     "title": "How a clot causes a stroke",
     "description": "How a clot can travel to a brain artery and block it, the BE FAST signs to remember, and why to call for help right away.",
